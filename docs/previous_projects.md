@@ -58,6 +58,39 @@ Completed and prior funded research &mdash; earlier projects where I served as P
 
 <div class="cp-projects" markdown>
 
+### [Open Forest Observatory](https://openforestobservatory.org/)
+
+[![NSF-2152671](https://img.shields.io/badge/NSF-2152671-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2152671) [![NSF-2152672](https://img.shields.io/badge/NSF-2152672-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2152672) [![NSF-2152673](https://img.shields.io/badge/NSF-2152673-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2152673)
+
+:material-handshake: :material-pine-tree-fire: :material-forest: :material-github: :material-docker: :material-linux: :material-language-python: :material-language-r: :material-satellite-variant: :material-airplane: :material-quadcopter: 
+
+I was PI on a NSF collaborative research project to support reproducible research in forest inventory and analysis using small uncrewed aerial vehicles. 
+
+
+### [HydroGEN](https://github.com/HydroFrame-ML)
+
+[![NSF-2134892](https://img.shields.io/badge/NSF-2134892-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2134892) [![NSF-2040542](https://img.shields.io/badge/NSF-2040542-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2040542)
+
+:material-weather-snowy-rainy: :fontawesome-solid-mountain: :material-graph: :material-github: :material-docker: :material-language-python:
+
+I was senior personnel, assisting on the NSF Convergence Accelerator in Machine Learning with sub-surface hydrological research.
+
+### [COALESCE: COntext Aware LEarning for Sustainable CybEr-agricultural systems](https://sites.google.com/view/coalescepreview/home)
+
+[![NSF-1954556](https://img.shields.io/badge/NSF-1954556-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1954556) [![NIFA-1025720](https://img.shields.io/badge/NIFA-1025720-green.svg)](https://portal.nifa.usda.gov/web/crisprojectpages/1025720-cps-frontier-collaborative-research-coalesce-context-aware-learning-for-sustainable-cyber-agricultural-systems.html)
+
+:material-quadcopter: :material-robot: :material-leaf: :material-graph: :material-github: :material-docker: :material-language-python:
+
+I was co-PI on the NSF CPS Frontier collaborative research project led by Iowa State University and University of Illinois Urbana-Champaign. COALESCE develops context-aware cyber-agricultural systems for individualized plant management using coordinated robotic teams, adaptive sensing, and machine learning for sustainable agriculture.
+
+### [AIIRA: AI Institute for Resilient Agriculture](https://aiira.iastate.edu/)
+
+[![NIFA-1027030](https://img.shields.io/badge/NIFA-1027030-green.svg)](https://portal.nifa.usda.gov/web/crisprojectpages/1027030-ai-institute-aiira-ai-institute-for-resilient-agriculture.html)
+
+:material-satellite-variant: :material-airplane: :material-quadcopter: :material-leaf: :material-dna: :material-graph: :material-github: :material-docker: :material-language-python: :material-language-r:
+
+I was co-PI at the [AI Institute for Agricultural Resilience (AIIRA)](https://aiira.iastate.edu/) at Iowa State University, developing AI-driven digital twins for modeling plants and deploying them to increase the resiliency of agricultural systems
+
 ### [NIFA FACTS](https://portal.nifa.usda.gov/web/crisprojectpages/1019752-facts-a-scalable-cyber-ecosystem-for-acquisition-curation-and-analysis-of-multispectral-uav-image-data.html)
 
 [![NIFA-1019752](https://img.shields.io/badge/NIFA-1019752-green.svg)](https://portal.nifa.usda.gov/web/crisprojectpages/1019752-facts-a-scalable-cyber-ecosystem-for-acquisition-curation-and-analysis-of-multispectral-uav-image-data.html)
