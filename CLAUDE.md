@@ -39,8 +39,10 @@ GitHub Pages is configured to use **GitHub Actions** as the source (not "Deploy 
 
 ## Crawler policy and OKF bundle
 
+- `landing/index.html` — the standalone home page (WebGL knowledge graph, light/dark toggle). The publish workflow copies it over `site/index.html` after the build, so `docs/index.md` + `home.html` are no longer served at `/`. Edit project, paper and timeline data in its script.
+- `scripts/gen_llms.py` — run by the publish workflow after the build (`python3 scripts/gen_llms.py site`); writes `site/llms.txt` (outline from the OKF bundle) and `site/llms-full.txt` (text of every page from `docs/`, publications from `ALL_PUBS` in `landing.js`). Never commit generated copies.
 - `docs/robots.txt` — fully permissive crawl policy for tysonswetnam.com, explicitly welcoming AI/agentic crawlers; copied verbatim to the site root by the build. Keep it permissive.
-- `okf/` (repo root, NOT in `docs/`) — an Open Knowledge Format (OKF) v0.2 bundle (spec: https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md): `okf/index.md` is the bundle root, `okf/pages/*.md` hold one concept document per site section, `okf/log.md` records changes. It lives outside `docs/` because Zensical would convert the `.md` files to HTML and strip their YAML frontmatter; instead the publish workflow copies `okf/` into `site/okf` after the build so raw markdown is served at tysonswetnam.com/okf/. When adding or removing a nav section, update the bundle (index, pages, log) to match.
+- `okf/` (repo root, NOT in `docs/`) — an Open Knowledge Format (OKF) v0.3 bundle (spec: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md): `okf/index.md` is the bundle root, `okf/pages/*.md` hold one concept document per site section, `okf/log.md` records changes. It lives outside `docs/` because Zensical would convert the `.md` files to HTML and strip their YAML frontmatter; instead the publish workflow copies `okf/` into `site/okf` after the build so raw markdown is served at tysonswetnam.com/okf/. When adding or removing a nav section, update the bundle (index, pages, log) to match.
 
 ## Configuration Notes
 
