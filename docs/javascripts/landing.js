@@ -143,6 +143,7 @@
   ];
 
   var ALL_PUBS = [
+    { n: 45, year: 2026, title: "Toward a global ecosystem network-of-networks: Team science as a pathway for equitable macrosystem collaboration", authors: "Loescher, H.W., M. SanClements, C. Laney, … T.L. Swetnam, … A. Specht", venue: "Ecosphere 17(10), e70789", doi: "10.1002/ecs2.70789", tags: ["ecology","osci","ci"] },
     { n: 44, year: 2026, title: "A Community Data Commons for Equitable Earth Science", authors: "Roy, S., S. Majumdar, & T.L. Swetnam", venue: "Earth's Future 14, e2026EF009796", doi: "10.1029/2026EF009796", tags: ["remote","osci","ci"], featured: true },
     { n: 43, year: 2026, title: "Adaptation and Response in Drylands: A dryland research agenda and campaign strategy", authors: "Feldman, A.F., S.C. Reed, K. Wessels, … T. Swetnam", venue: "Global Change Biology 32(7), e70975", doi: "10.1111/gcb.70975", tags: ["ecology","remote","hydro"] },
     { n: 42, year: 2026, title: "An overview of the NASA Adaptation and Response in Drylands field experiment scoping study", authors: "Feldman, A.F., S.C. Reed, K. Wessels, … T. Swetnam", venue: "Cambridge Prisms: Drylands 3, e22", doi: "10.1017/dry.2025.10006", tags: ["ecology","remote"] },
