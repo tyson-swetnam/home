@@ -62,13 +62,13 @@ I have served as Principal Investigator (PI) and co-Principal Investigator (co-P
 
 :material-robot: :material-graph: :material-file-tree: :material-database: :material-cloud: :material-server: :material-github: :material-docker: :material-language-python: :material-open-source-initiative:
 
-I am PI on MESA, a two-year NSF [NAIRR](https://nairrpilot.org/) Research Infrastructure project building a shared, open-source platform where scientific data across many fields are automatically described, organized, and connected by metadata-aware AI agents. It is developed and tested with the [ESIIL](https://esiil.org), [NCEMS](https://ncems.psu.edu), and [AIIRA](https://aiira.iastate.edu) synthesis centers and the international Event Horizon Telescope Collaboration, running on ACCESS-CI resources and iRODS at [RENCI](https://renci.org).
+I am PI on MESA, a two-year NSF [NAIRR](https://nairr.org) Research Infrastructure project building a shared, open-source platform where scientific data across many fields are automatically described, organized, and connected by metadata-aware AI agents. It is developed and tested with the [ESIIL](https://esiil.org), [NCEMS](https://ncems.psu.edu), and [AIIRA](https://aiira.iastate.edu) synthesis centers and the international Event Horizon Telescope Collaboration, running on the UNM [Center for Advanced Research Computing](https://carc.unm.edu), [CyVerse](https://cyverse.org) software and hardware, and iRODS at [RENCI](https://renci.org).
 
 ### [DUST Superfund Research Center (Data Management Core)](https://superfund.arizona.edu/cores/data-management-and-analysis-core)
 
 :material-biohazard: :material-quadcopter: :material-leaf: :material-graph: :material-github: :material-docker: :material-language-python: :material-language-r: :material-cloud:
 
-[![NIH-P42ES004940](https://img.shields.io/badge/NIH-P42ES004940-green.svg)](https://tools.niehs.nih.gov/srp/programs/Program_detail.cfm?Project_ID=P42ES004940)
+[![NIEHS-P42ES004940](https://img.shields.io/badge/NIEHS-P42ES004940-green.svg)](https://tools.niehs.nih.gov/srp/programs/Program_detail.cfm?Project_ID=P42ES004940)
 
 I am co-lead of the 30-year old Superfund DUST Center Data Management Core, supporting long term research from the National Institute of Environmental Health Sciences.
 
@@ -78,7 +78,7 @@ I am co-lead of the 30-year old Superfund DUST Center Data Management Core, supp
 
 [![NSF-2335029](https://img.shields.io/badge/NSF-2335029-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2335029)
 
-I am the site lead for CyVerse and University of Arizona on the [NCEMS](https://ncems.psu.edu) Synthesis Center at Penn State University.
+I serve on the External Advisory Board of the [NCEMS](https://ncems.psu.edu) Synthesis Center at Penn State University, which runs on CyVerse and MESA. I was previously the CyVerse and University of Arizona site lead.
 
 ### [CyVerse](https://cyverse.org) 
 
@@ -86,7 +86,7 @@ I am the site lead for CyVerse and University of Arizona on the [NCEMS](https://
 
 :material-leaf: :material-dna: :material-github: :material-docker: :material-linux: :material-language-python: :material-language-r: :material-language-go:
 
-I am co-Principal Investigator of CyVerse and lead the science team. 
+I was co-Principal Investigator of CyVerse and led the science team.
 
 ### [Environmental Data Science Innovation and Impact Lab (ESIIL)](https://esiil.org)
 
@@ -94,25 +94,15 @@ I am co-Principal Investigator of CyVerse and lead the science team.
 
 :material-database: :material-weather-snowy-rainy: :material-pine-tree-fire: :material-forest: :material-leaf: :material-dna: :material-graph: :material-github: :material-docker: :material-language-python: :material-language-r: :material-satellite-variant: :material-airplane: :material-quadcopter:
 
-I am the site lead for CyVerse and University of Arizona on the [ESIIL](https://esiil.org) Synthesis Center at the University of Colorado Boulder.
+I serve on the External Advisory Board of the [ESIIL](https://esiil.org) Synthesis Center at the University of Colorado Boulder, which runs on CyVerse and MESA. I was previously the CyVerse and University of Arizona site lead.
 
-### [Open Forest Observatory](https://openforestobservatory.org/)
+### [NSCORE](https://nscore.columbia.edu)
 
-[![NSF-2152671](https://img.shields.io/badge/NSF-2152671-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2152671) [![NSF-2152672](https://img.shields.io/badge/NSF-2152672-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2152672) [![NSF-2152673](https://img.shields.io/badge/NSF-2152673-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2152673)
+[![NSF-2438843](https://img.shields.io/badge/NSF-2438843-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2438843)
 
-:material-handshake: :material-pine-tree-fire: :material-forest: :material-github: :material-docker: :material-linux: :material-language-python: :material-language-r: :material-satellite-variant: :material-airplane: :material-quadcopter: 
+:material-dna: :material-leaf: :material-robot: :material-graph:
 
-I am PI on a NSF collaborative research project to support reproducible research in forest inventory and analysis using small uncrewed aerial vehicles. 
-
-## Assisted 
-
-### [HydroGEN](https://github.com/HydroFrame-ML)
-
-[![NSF-2134892](https://img.shields.io/badge/NSF-2134892-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2134892) [![NSF-2040542](https://img.shields.io/badge/NSF-2040542-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=2040542)
-
-:material-weather-snowy-rainy: :fontawesome-solid-mountain: :material-graph: :material-github: :material-docker: :material-language-python:
-
-I am senior personnel, assisting on the NSF Convergence Accelerator in Machine Learning with sub-surface hydrological research.
+I serve on the External Advisory Board of NSCORE, which combines organismal biology and computer science to build AI tools that synthesize data across molecular, individual, and ecosystem scales. NSCORE runs on CyVerse and MESA.
 
 ### [Jetstream-2](https://jetstream-cloud.org/)
 
@@ -120,23 +110,7 @@ I am senior personnel, assisting on the NSF Convergence Accelerator in Machine L
 
 :material-cloud: :material-server: :material-kubernetes: :material-docker: :material-github: :material-language-python: :material-language-r: :material-linux:
 
-I am co-PI on Jetstream-2, a NSF-funded user-friendly cloud computing system designed for interactive computing and data analysis on demand. The system provides 8 PFLOPS of computing power with GPU resources across five regional nodes including University of Arizona.
-
-### [COALESCE: COntext Aware LEarning for Sustainable CybEr-agricultural systems](https://sites.google.com/view/coalescepreview/home)
-
-[![NSF-1954556](https://img.shields.io/badge/NSF-1954556-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1954556) [![NIFA-1025720](https://img.shields.io/badge/NIFA-1025720-green.svg)](https://portal.nifa.usda.gov/web/crisprojectpages/1025720-cps-frontier-collaborative-research-coalesce-context-aware-learning-for-sustainable-cyber-agricultural-systems.html)
-
-:material-quadcopter: :material-robot: :material-leaf: :material-graph: :material-github: :material-docker: :material-language-python:
-
-I am co-PI on the NSF CPS Frontier collaborative research project led by Iowa State University and University of Illinois Urbana-Champaign. COALESCE develops context-aware cyber-agricultural systems for individualized plant management using coordinated robotic teams, adaptive sensing, and machine learning for sustainable agriculture.
-
-### [AIIRA: AI Institute for Resilient Agriculture](https://aiira.iastate.edu/)
-
-[![NIFA-1027030](https://img.shields.io/badge/NIFA-1027030-green.svg)](https://portal.nifa.usda.gov/web/crisprojectpages/1027030-ai-institute-aiira-ai-institute-for-resilient-agriculture.html)
-
-:material-satellite-variant: :material-airplane: :material-quadcopter: :material-leaf: :material-dna: :material-graph: :material-github: :material-docker: :material-language-python: :material-language-r:
-
-I am co-PI at the [AI Institute for Agricultural Resilience (AIIRA)](https://aiira.iastate.edu/) at Iowa State University, developing AI-driven digital twins for modeling plants and deploying them to increase the resiliency of agricultural systems
+I was co-PI on Jetstream-2, now a [NAIRR](https://nairr.org) project, a NSF-funded user-friendly cloud computing system designed for interactive computing and data analysis on demand. The system provides 8 PFLOPS of computing power with GPU resources across five regional nodes including University of Arizona.
 
 [Previous research projects &rarr;](previous_projects.md)
 

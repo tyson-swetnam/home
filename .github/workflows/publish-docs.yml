@@ -40,6 +40,12 @@ jobs:
       - name: Add OKF bundle to site
         run: cp -r okf site/okf
 
+      # The landing page is a standalone, hand-written page (WebGL knowledge
+      # graph, light/dark toggle) kept in landing/; it replaces the home page
+      # Zensical renders from docs/index.md
+      - name: Install standalone landing page
+        run: cp landing/index.html site/index.html
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

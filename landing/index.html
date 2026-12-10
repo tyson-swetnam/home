@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyson L. Swetnam</title>
+<meta name="claude:search" content="A personal academic landing page for a research computing director and computer science professor, with a light and dark theme toggle. The hero is a calm WebGL knowledge graph linking the research computing center to campus centers, partners, federally funded projects and funders; visitors hover nodes to trace links and filter projects by field, then read current work, papers, blog posts and a career timeline. Styled in University of New Mexico cherry, silver and turquoise with a mid-century, atomic-age touch. Also called a faculty homepage or personal website.">
+<meta name="description" content="Tyson L. Swetnam — Director of the Center for Advanced Research Computing and Associate Professor of Computer Science at the University of New Mexico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Pacifico&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken scientist with a mid-century, Route 66 wink; confident, not salesy.
+   IDEA: a mid-century science-museum wall chart: one calm knowledge graph with CARC as a Sputnik star at its heart.
+   PICTURE: WebGL knowledge graph of projects, UNM centers, partners and funders, in light and dark themes.
+   COLOUR and TYPE: UNM cherry #BA0C2F, silver #A7A8AA, turquoise #007A86 on white; neon variants on night #0A0D16 in the dark theme. Righteous titles, Pacifico for the one neon line, Inter Tight body.
+   LAYOUT: hero (name + graph), bands for now / projects / papers / notes / path, cherry footer. */
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f5f5f5);--mute:light-dark(#5a5a5a,#ababab);
+--rule:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f5f4f2,#141414);
+--cherry:light-dark(#ba0c2f,#e5304a);--turq:light-dark(#007a86,#3fd6e4);
+--hero:light-dark(#f6f5f3,#0d1018);--figbg:light-dark(#ffffff,#0a0d16);--silver:#a7a8aa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Righteous,"Inter Tight",sans-serif;font-weight:400;margin:0;text-wrap:balance;line-height:1.08}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}p{margin:0 0 1em}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin-top:10px}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--turq);outline-offset:3px;border-radius:4px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--paper) 90%,transparent);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:8px;font:20px Righteous,sans-serif;text-decoration:none;white-space:nowrap;margin-right:auto}
+.mark svg{width:22px;height:22px}
+.nav{display:flex;gap:2px}.nav a{flex:none}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--soft);color:var(--cherry)}
+.tog{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.tog:hover{border-color:var(--cherry);color:var(--cherry)}.tog svg{width:20px;height:20px}
+.tog .sun{display:none}:root[data-dk="1"] .tog .sun{display:block}:root[data-dk="1"] .tog .moon{display:none}
+@media(max-width:780px){.top .wrap{flex-wrap:wrap;gap:0}.nav{width:100%;margin:0 -10px;order:3}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="https://tysonswetnam.com/"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11 1.6-1.6 11 0 1.6 1.6 0 11-1.6 1.6-11 0-1.6-1.6Z" fill="#ff4d6a"/><circle r="2.4" fill="#f7efdf"/></svg>T.L. Swetnam</a>
+  <nav class="nav scroll" aria-label="Site">
+    <a href="https://tysonswetnam.com/current_projects/">Research</a>
+    <a href="https://tysonswetnam.com/publications/">Publications</a>
+    <a href="https://tysonswetnam.com/teaching/">Teaching</a>
+    <a href="https://tysonswetnam.com/code/">Open science</a>
+    <a href="https://tysonswetnam.com/blog/">Blog</a>
+    <a href="https://tysonswetnam.com/cv/">CV</a>
+  </nav>
+  <button class="tog" id="tog" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="-12 -12 24 24" fill="currentColor"><path d="M0-11 1.5-3 8-8 3-1.5 11 0 3 1.5 8 8 1.5 3 0 11-1.5 3-8 8-3 1.5-11 0-3-1.5-8-8-1.5-3Z"/><circle r="3.4" fill="var(--paper)"/></svg></button>
+</div></header>
+
+<style>
+.hero{background:var(--hero);color:var(--ink);padding-bottom:clamp(28px,4vw,56px);border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-.005em}
+.neon{font:clamp(22px,2.4vw,30px)/1.3 Pacifico,cursive;color:light-dark(#ba0c2f,#ffd9df);margin:16px 0 0;text-shadow:0 0 6px light-dark(#ba0c2f00,#ff4d6a),0 0 18px light-dark(#ba0c2f22,#ba0c2f),0 0 34px light-dark(#ba0c2f00,#ba0c2f)}
+.role{font-size:clamp(17px,1.6vw,20px);margin:20px 0 0;max-width:36ch;line-height:1.45;color:var(--mute)}
+.role b{font-weight:600;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--rule);color:var(--ink);background:var(--paper)}
+.btn.solid{background:#ba0c2f;border-color:#ba0c2f;color:#fff}
+.btn:hover{border-color:var(--cherry)}
+.mail{margin-top:18px;font-size:15px;color:var(--mute)}
+.mail a{font-weight:600;color:var(--ink)}
+.fig{position:relative;min-height:clamp(400px,44vw,580px);border-radius:22px;overflow:hidden;background:var(--figbg);box-shadow:inset 0 0 0 1px var(--rule)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.lbls{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1;will-change:transform;transition:opacity .2s}
+.lb.lp{color:var(--ink);font-weight:600}
+.lb.lc{color:var(--cherry);font:20px Righteous,sans-serif}
+.lb.lf{color:var(--mute);font-size:12px;font-weight:500;font-style:italic}
+.panel{position:absolute;left:14px;bottom:14px;right:14px;max-width:400px;background:color-mix(in oklab,var(--figbg) 94%,transparent);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--mute)}
+.panel b{display:block;font:17px Righteous,sans-serif;color:var(--ink);margin-bottom:2px}
+.panel .m{color:var(--cherry);font-size:13px;font-weight:600;margin-bottom:4px}
+.panel a{color:var(--turq);font-weight:600}
+.key{position:absolute;top:12px;left:16px;right:14px;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.panel{max-width:none;font-size:13.5px;padding:10px 14px}.fig{min-height:520px}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Tyson L. Swetnam</h1>
+    <p class="neon">Open science, across the natural world</p>
+    <p class="role"><b>Director, Center for Advanced Research Computing</b> and Associate Professor of Computer Science at the University of New Mexico. I build the computing, data platforms and AI agents that let scientists in many fields work together at scale.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://tysonswetnam.com/cv/">Curriculum vitae</a>
+      <a class="btn" href="https://tysonswetnam.com/publications/">Publications</a>
+      <a class="btn" href="https://github.com/tyson-swetnam">GitHub</a>
+    </div>
+    <p class="mail">Email <a href="mailto:tswetnam@unm.edu">tswetnam@unm.edu</a> · Albuquerque, New Mexico</p>
+  </div>
+  <figure class="fig" id="fig" style="margin:0">
+    <canvas id="gl" aria-label="Interactive knowledge graph of research projects, their funders and the fields they share. The same projects are listed in the Research section below."></canvas>
+    <div class="lbls" id="lbls" aria-hidden="true"></div>
+    <div class="key" aria-hidden="true"><span><i style="background:var(--cherry)"></i>CARC</span><span><i style="background:var(--turq)"></i>UNM center</span><span><i style="background:var(--ink)"></i>Federal project</span><span><i style="background:var(--silver)"></i>NM partner</span><span><i style="border:1.5px solid var(--mute)"></i>Funder or program</span></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </figure>
+</div></section>
+
+<style>
+.now .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.card{background:var(--soft);border-radius:18px;padding:24px 26px;border-top:0}
+.card h3{font-size:23px}
+.card .who{color:var(--cherry);font-weight:600;font-size:14.5px;margin:6px 0 10px}
+.card p{margin:0;font-size:15.5px}
+.card a{font-weight:600;color:var(--turq)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:18px}
+.stat{background:var(--paper);padding:16px 14px}
+.stat b{display:block;font:clamp(24px,2.6vw,32px)/1 Righteous,sans-serif;white-space:nowrap}
+.stat span{font-size:13.5px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.now .grid{grid-template-columns:1fr}}
+</style>
+<section class="band now" id="now"><div class="wrap">
+  <h2>What I’m working on now</h2>
+  <p class="lead">Since July 2026 I’ve led UNM’s central high-performance computing, storage and research-computing center, with the goal of putting advanced computing and AI within reach of every researcher in New Mexico.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Center for Advanced Research Computing</h3>
+      <div class="who">Director · UNM Category III center · since 2026</div>
+      <p>Supercomputers in the old service bays of a former Cadillac showroom on Route 66, plus open-access research data storage, AI services and training for the whole state. <a href="https://carc.unm.edu">carc.unm.edu</a></p>
+    </div>
+    <div class="card">
+      <h3>MESA</h3>
+      <div class="who">PI · NSF 2632685 · NAIRR · 2026–2029</div>
+      <p>A <a href="https://nairr.org">National AI Research Resource (NAIRR)</a> project through NSF: a platform where metadata-aware AI agents describe, organize and connect scientific data across fields, built with ESIIL, NCEMS, AIIRA and the Event Horizon Telescope. <a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2632685">NSF award</a></p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>2,206</b><span>citations</span></div>
+    <div class="stat"><b>27</b><span>h-index</span></div>
+    <div class="stat"><b>37</b><span>i10-index</span></div>
+    <div class="stat"><b>28</b><span>open datasets</span></div>
+    <div class="stat"><b>61</b><span>code repositories</span></div>
+    <div class="stat"><b>90+</b><span>talks and trainings</span></div>
+  </div>
+  <p class="src">External advisory board member for <a href="https://esiil.org">ESIIL</a>, <a href="https://ncems.psu.edu">NCEMS</a> and <a href="https://nscore.columbia.edu">NSCORE</a>; UNM representative to the <a href="https://nmaiconsortium.org/">New Mexico AI Consortium</a>. Citation figures from Google Scholar, updated 16 November 2026.</p>
+</div></section>
+
+<style>
+.proj{border-top:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--rule);background:none;color:var(--ink);font:500 15px "Inter Tight",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--turq)}
+.chip[aria-pressed=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:10px}
+.p{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px}
+.p h3{font-size:20px}
+.p h3 a{text-decoration:none}.p h3 a:hover{color:var(--cherry)}
+.p .meta{font-size:14px;color:var(--cherry);font-weight:600}
+.p .meta i{font-style:normal;color:var(--mute);font-weight:400}
+.p p{margin:0;font-size:15.5px;color:var(--mute)}
+.count{font-size:14px;color:var(--mute);min-height:1.4em}
+</style>
+<section class="band proj" id="research"><div class="wrap">
+  <h2>Projects, centers and collaborations</h2>
+  <p class="lead">PI or co-PI on a dozen federally funded projects across fifteen years, and now an external advisor to three NSF-funded centers that run on CyVerse and MESA. Filter by field here and the matching projects light up in the graph above.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects by field"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="plist" id="plist"></div>
+  <p style="margin-top:22px;display:flex;gap:24px;flex-wrap:wrap"><a href="https://tysonswetnam.com/current_projects/" style="font-weight:600;color:var(--cherry)">All current projects →</a><a href="https://tysonswetnam.com/previous_projects/" style="font-weight:600;color:var(--cherry)">Past projects, including AIIRA, COALESCE, HydroGEN and Open Forest Observatory →</a></p>
+</div></section>
+
+<style>
+.papers{background:var(--soft)}
+.pl{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.pl li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--rule)}
+.pl .y{font:17px Righteous,sans-serif;color:var(--turq);padding-top:2px}
+.pl a{font-weight:600;text-decoration:none;font-size:16.5px;line-height:1.35}
+.pl a:hover{color:var(--cherry)}
+.pl .v{font-size:14px;color:var(--mute);margin-top:3px}
+@media(max-width:800px){.pl{grid-template-columns:1fr}}
+</style>
+<section class="band papers" id="papers"><div class="wrap">
+  <h2>Selected papers</h2>
+  <p class="lead">A small slice of recent and frequently cited work. The full list, with reports, preprints and chapters, is on the <a href="https://tysonswetnam.com/publications/" style="color:var(--cherry)">publications page</a>.</p>
+  <ol class="pl" id="pl"></ol>
+</div></section>
+
+<style>
+.notes .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.note{display:flex;flex-direction:column;gap:8px;padding:22px;border:1.5px solid var(--rule);border-radius:18px;text-decoration:none;transition:border-color .2s}
+.note:hover{border-color:var(--cherry)}
+.note time{font-size:14px;color:var(--turq);font-weight:600;white-space:nowrap}
+.note h3{font-size:21px}
+.note p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.notes .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.notes .grid{grid-template-columns:1fr}}
+</style>
+<section class="band notes" id="notes"><div class="wrap">
+  <h2>Field notes</h2>
+  <p class="lead">Occasional essays on AI, agriculture, open science and running a data center.</p>
+  <div class="grid" id="ng"></div>
+</div></section>
+
+<style>
+.path{border-top:1px solid var(--rule)}
+.path .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+.tl .when{font:18px Righteous,sans-serif;white-space:nowrap;color:var(--cherry)}
+.tl b{font-weight:600;display:block}
+.tl span{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.path .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band path" id="path"><div class="wrap">
+  <div>
+    <h2>From a fire crew to a supercomputing center</h2>
+    <p class="lead">Fire ecologist, then data scientist, then cyberinfrastructure lead. Working with ever-larger remotely sensed datasets is what carried me from the fire line into computing for the life and earth sciences.</p>
+    <p class="lead">Along the way I taught: Foundational Open Science Skills has run each spring since 2018, co-developed with The Carpentries and Research Bazaar Arizona, alongside Container Camp, GPT-101 and AI Automation &amp; Agents.</p>
+    <p><a href="https://tysonswetnam.com/teaching/" style="font-weight:600;color:var(--cherry)">Teaching and mentoring →</a></p>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.foot{background:#ba0c2f;color:#fff}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot h2{font-size:clamp(26px,3vw,36px)}
+.foot h3{font-size:16px;margin-bottom:10px;opacity:.85}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot a{text-decoration:none;display:inline-block;padding:4px 0}
+.foot a:hover{text-decoration:underline}
+.small{grid-column:1/-1;border-top:1px solid #ffffff40;padding-top:18px;font-size:14px;opacity:.85}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="band foot"><div class="wrap">
+  <div>
+    <h2>Let’s build something open.</h2>
+    <p style="margin-top:14px;max-width:40ch">Collaborations, students, allocations at CARC or a talk: write to <a href="mailto:tswetnam@unm.edu" style="text-decoration:underline">tswetnam@unm.edu</a>.</p>
+  </div>
+  <div><h3>Elsewhere</h3><ul>
+    <li><a href="https://orcid.org/0000-0002-6639-7181">ORCID</a></li>
+    <li><a href="https://scholar.google.com/citations?user=nanIeAYAAAAJ">Google Scholar</a></li>
+    <li><a href="https://github.com/tyson-swetnam">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/tyson-swetnam">LinkedIn</a></li>
+  </ul></div>
+  <div><h3>On this site</h3><ul>
+    <li><a href="https://tysonswetnam.com/current_projects/">Research</a></li>
+    <li><a href="https://tysonswetnam.com/code/">Open data &amp; code</a></li>
+    <li><a href="https://tysonswetnam.com/talks/">Talks</a></li>
+    <li><a href="https://tysonswetnam.com/cv/">CV</a></li>
+  </ul></div>
+  <p class="small">© 2019–2026 Tyson Lee Swetnam · Built openly</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- data ---------- */
+const DOM={ci:'Cyberinfrastructure',ai:'Artificial intelligence',osci:'Open science',ecology:'Ecology',remote:'Remote sensing',agri:'Agriculture',genomics:'Genomics',hydro:'Hydrology',fire:'Fire',astro:'Astronomy',quantum:'Quantum'};
+const FUN={unm3:'UNM Category III',nsf:'NSF',nairr:'NAIRR',niehs:'NIEHS'};
+const P=[
+ {id:'mesa',n:'MESA',r:'PI',fu:['nsf','nairr'],f:'NSF 2632685 · NAIRR project',u:'https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2632685',d:['ci','ai','osci','genomics','ecology','agri','astro'],s:'Agentic AI and community metadata standards that automatically describe and connect scientific data across fields. Powered by CARC and built on CyVerse software and hardware.'},
+ {id:'cyverse',n:'CyVerse',r:'Former co-PI · Science lead',fu:'nsf',f:'NSF 0735191, 1265383, 1743442',u:'https://cyverse.org',d:['ci','genomics','ecology','osci','agri','astro'],s:'Public cyberinfrastructure for the life sciences, the largest NSF investment of its kind. I led the science team.'},
+ {id:'esiil',n:'ESIIL',r:'External advisory board',fu:'nsf',f:'NSF 2153040',u:'https://esiil.org',d:['ecology','remote','osci','hydro','fire'],s:'Environmental Data Science Innovation & Inclusion Lab, the synthesis center at CU Boulder. Runs on CyVerse and MESA.'},
+ {id:'ncems',n:'NCEMS',r:'External advisory board',fu:'nsf',f:'NSF 2335029',u:'https://ncems.psu.edu',d:['genomics','ci','osci'],s:'Synthesis center for emergence in the molecular and cellular sciences, hosted at Penn State. Runs on CyVerse and MESA.'},
+ {id:'nscore',n:'NSCORE',r:'External advisory board',fu:'nsf',f:'NSF 2438843',u:'https://nscore.columbia.edu',d:['ecology','genomics','ai','ci'],s:'Computational organismal biology: AI tools that synthesize data from molecules to ecosystems to predict how organisms stay resilient. Runs on CyVerse and MESA.'},
+ {id:'arid',n:'ARID',r:'UNM collaborator',fu:'unm3',f:'UNM Category III center',u:'https://arid.unm.edu/',d:['hydro','ecology','ci'],s:'Accelerating Resilience Innovations in Drylands: UNM’s campus-wide hub for water, infrastructure, ecosystem and community resilience. Computing from CARC.'},
+ {id:'nmai',n:'NM AI Consortium',r:'UNM representative',f:'National labs, universities and colleges of New Mexico',u:'https://nmaiconsortium.org/',d:['ai','ci'],s:'Sandia, Los Alamos, the New Mexico Consortium, UNM, NMSU, New Mexico Tech and CNM advancing AI that serves New Mexico. Computing from CARC.'},
+ {id:'gee',n:'GEE Community Catalog',r:'Research collaboration',f:'Community-run · Roy, Majumdar & Swetnam 2026',u:'https://gee-community-catalog.org/',d:['remote','osci','ci'],s:'An open, community-built catalog of analysis-ready geospatial data for Google Earth Engine. Described in “A Community Data Commons for Equitable Earth Science,” Earth’s Future 2026. Supported by CARC and Jetstream2.'},
+ {id:'edac',n:'EDAC',r:'UNM collaborator',fu:'unm3',f:'UNM Category III center',u:'https://edac.unm.edu/',d:['remote','ci','hydro'],s:'Earth Data Analysis Center: geospatial data, GIS, remote sensing and imagery archives serving New Mexico and the Southwest since 1968.'},
+ {id:'qnm',n:'QNM-I',r:'UNM collaborator',fu:'unm3',f:'UNM Category III center',u:'https://qnm.unm.edu/',d:['quantum','ci'],s:'Quantum New Mexico Institute: UNM Arts & Sciences, Engineering and Sandia National Laboratories working on quantum information science and the regional quantum ecosystem. Computing from CARC.'},
+ {id:'dust',n:'DUST Superfund Center',r:'Data Management Core',fu:'niehs',f:'NIEHS P42ES004940',u:'https://superfund.arizona.edu',d:['ecology','osci','ci'],s:'A 30-year Superfund Center data core supporting long-term environmental health science.'},
+ {id:'jetstream',n:'Jetstream2',r:'Former co-PI',fu:['nsf','nairr'],f:'NSF 2005506 · NAIRR project',u:'https://jetstream-cloud.org',d:['ci','astro','osci'],s:'User-friendly cloud computing for interactive analysis on demand: 8 PFLOPS across five regional nodes.'}
+];
+const PARTNER=[];
+const USES=[['mesa','cyverse'],['gee','jetstream'],['esiil','cyverse'],['esiil','mesa'],['ncems','cyverse'],['ncems','mesa'],['nscore','cyverse'],['nscore','mesa']];
+const POWERS=['mesa','arid','edac','qnm','nmai','gee'];
+
+/* ---------- shared filter + project list ---------- */
+let cur='all';try{cur=localStorage.getItem('tls-field')||'all'}catch(e){}
+if(cur!=='all'&&!DOM[cur])cur='all';
+const renderP=()=>{
+ $('chips').innerHTML=[['all','All fields'],...Object.entries(DOM)].map(([k,v])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+v+'</button>').join('');
+ const L=P.filter(p=>cur==='all'||p.d.includes(cur));
+ $('count').textContent=cur==='all'?'':L.length+' of '+P.length+' projects touch '+DOM[cur].toLowerCase();
+ $('plist').innerHTML=L.map(p=>'<div class="p"><h3>'+(p.u?'<a href="'+esc(p.u)+'">'+esc(p.n)+'</a>':esc(p.n))+'</h3><div class="meta">'+esc(p.r)+' <i>· '+esc(p.f)+'</i></div><p>'+esc(p.s)+'</p></div>').join('');
+};
+const setFilter=k=>{cur=k;try{localStorage.setItem('tls-field',k)}catch(x){}renderP()};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setFilter(b.dataset.k);$('chips').querySelector('[data-k="'+cur+'"]').focus()});
+renderP();
+
+/* ---------- theme toggle ---------- */
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.mode?root.dataset.mode==='dark':root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const syncTheme=()=>{const d=isDark();root.dataset.dk=d?'1':'0';$('tog').setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')};
+try{const t=localStorage.getItem('tls-mode');if(t==='dark'||t==='light')root.dataset.mode=t}catch(e){}
+syncTheme();
+$('tog').addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.mode=t;try{localStorage.setItem('tls-mode',t)}catch(e){}syncTheme()});
+mq.addEventListener('change',syncTheme);
+new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme','data-mode']});
+
+/* ---------- knowledge graph (WebGL) ---------- */
+{
+const fig=$('fig'),cv=$('gl'),lbls=$('lbls'),panel=$('panel');
+const grp=p=>{const f=[].concat(p.fu||[]);return f.includes('unm3')?1:f.length?2:3}; /* 1 UNM center, 2 federal, 3 NM partner */
+const N=[{key:'c',kind:0,label:'CARC'}],idx={c:0};
+P.forEach(p=>{idx[p.id]=N.length;N.push({key:p.id,kind:grp(p),label:p.n,pr:p})});
+Object.keys(FUN).forEach(k=>{idx['f:'+k]=N.length;N.push({key:'f:'+k,kind:4,label:FUN[k]})});
+const E=[];const edge=(a,b,t)=>{if(a in idx&&b in idx)E.push([idx[a],idx[b],t])};
+POWERS.forEach(a=>edge('c',a,1));edge('c','f:unm3',1);
+USES.forEach(([a,b])=>edge(a,b,0));PARTNER.forEach(([a,b])=>edge(a,b,0));
+P.forEach(p=>[].concat(p.fu||[]).forEach(k=>edge(p.id,'f:'+k,2)));
+const nb=N.map(()=>new Set());E.forEach(([a,b])=>{nb[a].add(b);nb[b].add(a)});
+
+/* force layout, computed once */
+let seed=5;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280-.5;
+N.forEach((n,i)=>{const a=i/N.length*Math.PI*2;n.x=i?Math.cos(a)*.8+rnd()*.1:0;n.y=i?Math.sin(a)*.8+rnd()*.1:0});
+for(let it=0;it<600;it++){const k=1-it/600;
+ for(let i=1;i<N.length;i++){const a=N[i];const gr=nb[i].size<3?.09:.025;let fx=-a.x*gr,fy=-a.y*gr;
+  for(let j=0;j<N.length;j++){if(i===j)continue;const b=N[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.001;fx+=dx/d2*.004;fy+=dy/d2*.004}
+  a.fx=fx;a.fy=fy}
+ E.forEach(([i,j,t])=>{const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,L=t===2?.32:.42,f=(d-L)*.06;a.fx+=dx/d*f;a.fy+=dy/d*f;b.fx-=dx/d*f;b.fy-=dy/d*f});
+ for(let i=1;i<N.length;i++){N[i].x+=N[i].fx*k;N[i].y+=N[i].fy*k}}
+const xs=N.map(n=>n.x),ys=N.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+N.forEach((n,i)=>{n.nx=(n.x-x0)/(x1-x0)*2-1;n.ny=(n.y-y0)/(y1-y0)*2-1;n.ph=i*1.7});
+
+N.forEach(n=>{const el=document.createElement('div');el.className='lb '+(n.kind===0?'lc':n.kind===4?'lf':'lp');el.textContent=n.label;lbls.appendChild(el);n.el=el});
+
+const gl=cv.getContext('webgl',{alpha:false,antialias:true,premultipliedAlpha:true});
+if(!gl){fig.insertAdjacentHTML('beforeend','<div class="nogl">This browser can’t draw the WebGL graph. The same projects are listed in the Research section below.</div>');panel.remove();lbls.remove();fig.querySelector('.key').remove()}
+else{
+const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
+const prog=(vs,fs)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p};
+const LP=prog('attribute vec2 a_p;attribute vec4 a_c;varying vec4 v;void main(){gl_Position=vec4(a_p,0.,1.);v=a_c;}',
+ 'precision mediump float;varying vec4 v;void main(){gl_FragColor=vec4(v.rgb*v.a,v.a);}');
+const PP=prog('attribute vec2 a_p;attribute float a_s;attribute vec4 a_c;attribute float a_k;varying vec4 v;varying float k;void main(){gl_Position=vec4(a_p,0.,1.);gl_PointSize=a_s;v=a_c;k=a_k;}',
+ `precision mediump float;varying vec4 v;varying float k;
+ void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(p);float a=0.;
+  if(k<.5){float d=pow(abs(p.x),.45)+pow(abs(p.y),.45);a=smoothstep(1.,.93,d);}
+  else if(k<1.5){a=smoothstep(.62,.54,r);}
+  else{a=smoothstep(.16,.06,abs(r-.5));}
+  a*=v.a;if(a<.01)discard;gl_FragColor=vec4(v.rgb*a,a);}`);
+const lb=gl.createBuffer(),pb=gl.createBuffer();
+const L={p:gl.getAttribLocation(LP,'a_p'),c:gl.getAttribLocation(LP,'a_c')};
+const Q={p:gl.getAttribLocation(PP,'a_p'),s:gl.getAttribLocation(PP,'a_s'),c:gl.getAttribLocation(PP,'a_c'),k:gl.getAttribLocation(PP,'a_k')};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const PAL={light:{bg:'#ffffff',ink:'#0a0a0a',cherry:'#ba0c2f',turq:'#007a86',silver:'#9c9da0',mute:'#8a8a8a',line:'#0a0a0a'},
+ dark:{bg:'#0a0d16',ink:'#f5f5f5',cherry:'#ff4d6a',turq:'#3fd6e4',silver:'#a7a8aa',mute:'#9a9a9a',line:'#ffffff'}};
+
+let W=0,H=0,dpr=1,run=true,hov=-1,pin=-1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const place=()=>{ /* screen positions and label sides, avoiding overlaps */
+ const padX=W<600?18:60,top=W<600?70:56,bot=W<600?150:120,cy=(top+H-bot)/2,hy=(H-bot-top)/2-14,hx=W/2-padX-40;
+ N.forEach(n=>{n.sx=W/2+n.nx*hx;n.sy=cy+n.ny*hy;n.r=n.kind===0?32:n.kind===4?7:9});
+ const boxes=N.map(n=>[n.sx-n.r,n.sy-n.r,n.sx+n.r,n.sy+n.r]),hit=b=>b[0]<4||b[2]>W-4||b[1]<4||boxes.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));
+ const order=N.map((n,i)=>i).sort((a,b)=>nb[b].size-nb[a].size);
+ order.forEach(i=>{const n=N[i],w=n.el.offsetWidth,h=n.el.offsetHeight,g=n.r+5;
+  const c=[[n.sx+g,n.sy-h/2],[n.sx-g-w,n.sy-h/2],[n.sx-w/2,n.sy-g-h],[n.sx-w/2,n.sy+g]];
+  let pick=c.find(([x,y])=>!hit([x-2,y-2,x+w+2,y+h+2]))||c[0];
+  pick=[Math.max(4,Math.min(W-w-4,pick[0])),pick[1]];n.lx=pick[0]-n.sx;n.ly=pick[1]-n.sy;boxes.push([pick[0],pick[1],pick[0]+w,pick[1]+h])})};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;H=fig.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);place()};
+const ro=new ResizeObserver(size);ro.observe(fig);
+const io=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(frame)});io.observe(fig);
+const clip=(x,y)=>[x/W*2-1,1-y/H*2];
+const focus=()=>pin>=0?pin:hov;
+const activeSet=()=>{const f=focus();if(f>=0)return new Set([f,...nb[f]]);
+ if(cur!=='all'){const s=new Set([0]);N.forEach((n,i)=>{if(n.pr&&n.pr.d.includes(cur))s.add(i)});return s}return null};
+const setPanel=()=>{const f=focus();
+ if(f<0){panel.innerHTML=cur==='all'?'<b>How the work connects</b>CARC sits at the center. Hover or tap a node to trace its links.':'<b>'+esc(DOM[cur])+'</b>Highlighting projects in this field. Clear the filter in the Research section below.';return}
+ const n=N[f],c=[...nb[f]].map(i=>N[i].label);
+ if(n.kind===0)panel.innerHTML='<b>Center for Advanced Research Computing</b><div class="m">Director · a UNM Category III center</div>Powering '+esc(c.filter(x=>x!==FUN.unm3).join(', '))+'. <a href="https://carc.unm.edu">carc.unm.edu →</a>';
+ else if(n.kind===4)panel.innerHTML='<b>'+esc(n.label)+'</b><div class="m">'+(n.key==='f:unm3'?'Campus-wide research centers':n.key==='f:nairr'?'National AI Research Resource':'Funder or program')+'</div>'+esc(c.join(', '))+(n.key==='f:nairr'?' <a href="https://nairr.org">nairr.org →</a>':'');
+ else{const p=n.pr;panel.innerHTML='<b>'+esc(p.n)+'</b><div class="m">'+esc(p.r)+' · '+esc(p.f)+'</div>'+esc(p.s)+(p.u?' <a href="'+esc(p.u)+'">Visit →</a>':'')}};
+let pk='';
+const pick=(x,y)=>{let best=-1,bd=22;N.forEach((n,i)=>{const d=Math.hypot(n.px-x,n.py-y);if(d<bd){bd=d;best=i}});return best};
+
+function frame(t){
+ if(!run)return;
+ const C=PAL[isDark()?'dark':'light'],act=activeSet(),on=i=>!act||act.has(i);
+ const key=focus()+'|'+cur;if(key!==pk){pk=key;setPanel()}
+ N.forEach(n=>{const d=still?0:2.5;n.px=n.sx+Math.sin(t/2400+n.ph)*d;n.py=n.sy+Math.cos(t/2900+n.ph)*d});
+ const ln=[];
+ E.forEach(([a,b,ty])=>{const hit=act&&act.has(a)&&act.has(b);
+  const col=ty===1||hit?hex(C.cherry):hex(C.line),al=act?(hit?.85:.05):ty===1?.45:ty===2?.12:.3;
+  const p=clip(N[a].px,N[a].py),q=clip(N[b].px,N[b].py);ln.push(p[0],p[1],...col,al,q[0],q[1],...col,al)});
+ const pt=[];
+ N.forEach((n,i)=>{const c=clip(n.px,n.py),a=on(i)?1:.2,f=i===focus()?1.3:1;
+  const col=hex([C.cherry,C.turq,C.ink,C.silver,C.mute][n.kind]),s=(n.kind===0?64:n.kind===4?22:24)*f*dpr;
+  pt.push(c[0],c[1],s,...col,a,n.kind===0?0:n.kind===4?2:1);
+  n.el.style.transform='translate('+(n.px+n.lx).toFixed(1)+'px,'+(n.py+n.ly).toFixed(1)+'px)';n.el.style.opacity=on(i)?1:.25});
+ const bg=hex(C.bg);gl.clearColor(bg[0],bg[1],bg[2],1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(LP);gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ln),gl.DYNAMIC_DRAW);
+ gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,2,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(L.c);gl.vertexAttribPointer(L.c,4,gl.FLOAT,false,24,8);
+ gl.drawArrays(gl.LINES,0,ln.length/6);
+ gl.useProgram(PP);gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pt),gl.DYNAMIC_DRAW);
+ gl.enableVertexAttribArray(Q.p);gl.vertexAttribPointer(Q.p,2,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(Q.s);gl.vertexAttribPointer(Q.s,1,gl.FLOAT,false,32,8);
+ gl.enableVertexAttribArray(Q.c);gl.vertexAttribPointer(Q.c,4,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(Q.k);gl.vertexAttribPointer(Q.k,1,gl.FLOAT,false,32,28);
+ gl.drawArrays(gl.POINTS,0,pt.length/8);
+ requestAnimationFrame(frame)}
+
+const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hov=pick(...xy(e));cv.style.cursor=hov>=0?'pointer':'default'});
+cv.addEventListener('pointerleave',()=>{hov=-1});
+cv.addEventListener('click',e=>{const i=pick(...xy(e));pin=i<0||pin===i?-1:i});
+cv.addEventListener('keydown',e=>{if(e.key==='Escape'){pin=-1;setFilter('all')}});
+size();if(document.fonts)document.fonts.ready.then(size);requestAnimationFrame(frame);
+}
+}
+
+/* ---------- timeline ---------- */
+const MS=[
+ ['2002–05','Wildland firefighter','Rincon Mountains wilderness fire crew, Saguaro National Park; B.S. Ecology & Evolutionary Biology'],
+ ['2006','M.S. Natural Resources','Dendrochronology and GIS with the Rocky Mountain Tree-Ring Research Lab, reconstructing fire regimes in Utah'],
+ ['2008–12','Fire Management Specialist','USDA Forest Service, Coronado National Forest Supervisor’s Office'],
+ ['2013','Ph.D. Natural Resources','Restoration ecology, remote sensing and watershed ecohydrology, University of Arizona'],
+ ['2016–23','CyVerse co-PI and science lead','National cyberinfrastructure for the life sciences, BIO5 Institute'],
+ ['2023–26','Research Associate Professor','Institute for AI & Society, University of Arizona; ESIIL and NCEMS cyberinfrastructure'],
+ ['2026','Director, CARC','Center for Advanced Research Computing and Associate Professor of Computer Science, UNM']
+];
+$('tl').innerHTML=MS.map(m=>'<li><div class="when">'+m[0]+'</div><div><b>'+esc(m[1])+'</b><span>'+esc(m[2])+'</span></div></li>').join('');
+
+/* ---------- papers ---------- */
+const PUB=[
+ [2026,'A Community Data Commons for Equitable Earth Science','Roy, Majumdar & Swetnam · Earth’s Future 14, e2026EF009796','10.1029/2026EF009796'],
+ [2025,'The ARID Scoping Study Final Report','ORNL DAAC','10.3334/ORNLDAAC/2408'],
+ [2024,'MDRepo — an open environment for data warehousing and knowledge discovery from molecular dynamics simulations','Nucleic Acids Research','10.1093/nar/gkae1109'],
+ [2023,'CyVerse: Cyberinfrastructure for Open Science','PLOS Computational Biology','10.1101/2023.06.16.545223'],
+ [2023,'Using knowledge graphs to infer gene expression in plants','Frontiers in Artificial Intelligence','10.3389/frai.2023.1201002'],
+ [2022,'Reimagine fire science for the anthropocene','PNAS Nexus','10.1093/pnasnexus/pgac115'],
+ [2021,'Harnessing the NEON data revolution to advance open environmental science','Ecosphere','10.1002/ecs2.3833'],
+ [2021,'Ten simple rules to cultivate transdisciplinary collaboration in data science','PLOS Computational Biology','10.1371/journal.pcbi.1008879'],
+ [2017,'Topographically driven differences in energy and water constrain climatic control on forest carbon','Ecosphere','10.1002/ecs2.1797']
+];
+$('pl').innerHTML=PUB.map(p=>'<li><div class="y">'+p[0]+'</div><div><a href="https://doi.org/'+esc(p[3])+'">'+esc(p[1])+'</a><div class="v">'+esc(p[2])+'</div></div></li>').join('');
+
+/* ---------- notes ---------- */
+const NT=[
+ ['2026-07-01','1 Jul 2026','A Data Center on Route 66','A former Cadillac showroom on the Mother Road, the supercomputers in its old service bays, and where I want to take CARC.','blog/posts/2026-07-01-data-center-on-route-66/'],
+ ['2025-01-14','14 Jan 2025','GPT-101, Revisited','A year after first teaching large language models to research scientists: what changed, and what stayed the same.','blog/posts/2025-01-14-gpt101/'],
+ ['2024-10-14','14 Oct 2024','A Year in Review','Twelve months across CyVerse, ESIIL, OFO, and the people who made the work possible.','blog/posts/2024-10-14-year-in-review/'],
+ ['2023-04-17','17 Apr 2023','AI for Agriculture','Notes from the field on agentic systems, plant phenotyping and a quiet revolution on farms.','blog/posts/2023-04-17-ai4ag/']
+];
+$('ng').innerHTML=NT.map(n=>'<a class="note" href="https://tysonswetnam.com/'+n[4]+'"><time datetime="'+n[0]+'">'+n[1]+'</time><h3>'+esc(n[2])+'</h3><p>'+esc(n[3])+'</p></a>').join('');
+}
+</script>
+</body>
+</html>
