@@ -6,6 +6,7 @@
 <title>Tyson L. Swetnam</title>
 <meta name="claude:search" content="A personal academic landing page for a research computing director and computer science professor, with a light and dark theme toggle. The hero is a calm WebGL knowledge graph linking the research computing center to campus centers, partners, federally funded projects and funders; visitors hover nodes to trace links and filter projects by field, then read current work, papers, blog posts and a career timeline. Styled in University of New Mexico cherry, silver and turquoise with a mid-century, atomic-age touch. Also called a faculty homepage or personal website.">
 <meta name="description" content="Tyson L. Swetnam — Director of the Center for Advanced Research Computing and Associate Professor of Computer Science at the University of New Mexico.">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://tysonswetnam.com/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Pacifico&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -222,7 +223,7 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
   <div>
     <h2>From a fire crew to a supercomputing center</h2>
     <p class="lead">Fire ecologist, then data scientist, then cyberinfrastructure lead. Working with ever-larger remotely sensed datasets is what carried me from the fire line into computing for the life and earth sciences.</p>
-    <p class="lead">Along the way I taught: Foundational Open Science Skills has run each spring since 2018, co-developed with The Carpentries and Research Bazaar Arizona, alongside Container Camp, GPT-101 and AI Automation &amp; Agents.</p>
+    <p class="lead">In Spring 2027 I’m teaching <a href="https://tyson-swetnam.github.io/AI-Automation-and-Agents/" style="color:var(--cherry)">AI Automation and Agents</a> at UNM: five modules from prompts to multi-agent systems and responsible agentic AI. Before that came Foundational Open Science Skills, co-developed with The Carpentries and Research Bazaar Arizona, Container Camp, GPT-101 and DUST 2026 for NIEHS Superfund trainees.</p>
     <p><a href="https://tysonswetnam.com/teaching/" style="font-weight:600;color:var(--cherry)">Teaching and mentoring →</a></p>
   </div>
   <ol class="tl" id="tl"></ol>
@@ -431,14 +432,15 @@ $('tl').innerHTML=MS.map(m=>'<li><div class="when">'+m[0]+'</div><div><b>'+esc(m
 /* ---------- papers ---------- */
 const PUB=[
  [2026,'A Community Data Commons for Equitable Earth Science','Roy, Majumdar & Swetnam · Earth’s Future 14, e2026EF009796','10.1029/2026EF009796'],
+ [2026,'Adaptation and Response in Drylands: A dryland research agenda and campaign strategy','Feldman et al. · Global Change Biology 32(7), e70975','10.1111/gcb.70975'],
+ [2026,'An overview of the NASA Adaptation and Response in Drylands field experiment scoping study','Feldman et al. · Cambridge Prisms: Drylands 3, e22','10.1017/dry.2025.10006'],
  [2025,'The ARID Scoping Study Final Report','ORNL DAAC','10.3334/ORNLDAAC/2408'],
  [2024,'MDRepo — an open environment for data warehousing and knowledge discovery from molecular dynamics simulations','Nucleic Acids Research','10.1093/nar/gkae1109'],
  [2023,'CyVerse: Cyberinfrastructure for Open Science','PLOS Computational Biology','10.1101/2023.06.16.545223'],
  [2023,'Using knowledge graphs to infer gene expression in plants','Frontiers in Artificial Intelligence','10.3389/frai.2023.1201002'],
  [2022,'Reimagine fire science for the anthropocene','PNAS Nexus','10.1093/pnasnexus/pgac115'],
  [2021,'Harnessing the NEON data revolution to advance open environmental science','Ecosphere','10.1002/ecs2.3833'],
- [2021,'Ten simple rules to cultivate transdisciplinary collaboration in data science','PLOS Computational Biology','10.1371/journal.pcbi.1008879'],
- [2017,'Topographically driven differences in energy and water constrain climatic control on forest carbon','Ecosphere','10.1002/ecs2.1797']
+ [2021,'Ten simple rules to cultivate transdisciplinary collaboration in data science','PLOS Computational Biology','10.1371/journal.pcbi.1008879']
 ];
 $('pl').innerHTML=PUB.map(p=>'<li><div class="y">'+p[0]+'</div><div><a href="https://doi.org/'+esc(p[3])+'">'+esc(p[1])+'</a><div class="v">'+esc(p[2])+'</div></div></li>').join('');
 

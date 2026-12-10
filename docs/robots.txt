@@ -1,65 +1,81 @@
 # robots.txt for tysonswetnam.com
 #
-# Policy: fully permissive. All crawlers — including AI and agentic
-# crawlers — are welcome to read all content on this site.
+# Policy: fully permissive. All crawlers, including AI assistants, AI search
+# and agentic crawlers, are welcome to read all content on this site.
 #
-# Agents: a machine-readable index of this site is published as an
-# Open Knowledge Format (OKF v0.2) bundle at /okf/index.md
-# (spec: https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+# Agents, start here:
+#   /llms.txt        outline of the site with a link and summary for every page
+#                    (llmstxt.org format)
+#   /llms-full.txt   the text of every page in one Markdown file
+#   /okf/index.md    Open Knowledge Format (OKF v0.3) bundle, one concept per page
+#                    (spec: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
+#   /sitemap.xml     every URL on the site
 
 User-agent: *
 Allow: /
 
-# --- Explicitly welcome AI / agentic crawlers ---
+# --- AI assistants, AI search and agentic crawlers: explicitly welcome ---
 
 # OpenAI
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
 Allow: /
 
 # Anthropic
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-User
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: anthropic-ai
 Allow: /
 
-# Google AI training (distinct from Googlebot search)
+# Google (AI training and other non-search fetchers)
 User-agent: Google-Extended
+User-agent: GoogleOther
 Allow: /
 
-# Apple AI training
+# Apple
+User-agent: Applebot
 User-agent: Applebot-Extended
+Allow: /
+
+# Microsoft
+User-agent: Bingbot
 Allow: /
 
 # Perplexity
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Perplexity-User
-Allow: /
-
-# Common Crawl (feeds many AI training corpora)
-User-agent: CCBot
 Allow: /
 
 # Meta
 User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+Allow: /
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+
+# DuckDuckGo AI answers
+User-agent: DuckAssistBot
 Allow: /
 
 # Mistral
 User-agent: MistralAI-User
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Allen Institute for AI
+User-agent: AI2Bot
+Allow: /
+
+# Common Crawl (feeds many open research corpora)
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://tysonswetnam.com/sitemap.xml
