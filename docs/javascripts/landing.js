@@ -115,6 +115,7 @@
   ];
 
   var SELECTED_PUBS = [
+    { n: 44, title: 'A Community Data Commons for Equitable Earth Science', venue: "Earth's Future", year: 2026, tags: ['remote','osci','ci'], doi: '10.1029/2026EF009796' },
     { n: 41, title: 'The ARID Scoping Study Final Report', venue: 'ORNL DAAC', year: 2025, tags: ['ecology','fire','remote'], doi: '10.3334/ORNLDAAC/2408' },
     { n: 40, title: 'MDRepo — open environment for data warehousing & knowledge discovery from molecular dynamics', venue: 'Nucleic Acids Research', year: 2024, tags: ['genomics','ci'], doi: '10.1093/nar/gkae1109' },
     { n: 37, title: 'CyVerse: Cyberinfrastructure for Open Science', venue: 'PLOS Computational Biology', year: 2023, tags: ['ci','osci','genomics'], doi: '10.1101/2023.06.16.545223' },
@@ -142,6 +143,10 @@
   ];
 
   var ALL_PUBS = [
+    { n: 45, year: 2026, title: "Toward a global ecosystem network-of-networks: Team science as a pathway for equitable macrosystem collaboration", authors: "Loescher, H.W., M. SanClements, C. Laney, … T.L. Swetnam, … A. Specht", venue: "Ecosphere 17(10), e70789", doi: "10.1002/ecs2.70789", tags: ["ecology","osci","ci"] },
+    { n: 44, year: 2026, title: "A Community Data Commons for Equitable Earth Science", authors: "Roy, S., S. Majumdar, & T.L. Swetnam", venue: "Earth's Future 14, e2026EF009796", doi: "10.1029/2026EF009796", tags: ["remote","osci","ci"], featured: true },
+    { n: 43, year: 2026, title: "Adaptation and Response in Drylands: A dryland research agenda and campaign strategy", authors: "Feldman, A.F., S.C. Reed, K. Wessels, … T. Swetnam", venue: "Global Change Biology 32(7), e70975", doi: "10.1111/gcb.70975", tags: ["ecology","remote","hydro"] },
+    { n: 42, year: 2026, title: "An overview of the NASA Adaptation and Response in Drylands field experiment scoping study", authors: "Feldman, A.F., S.C. Reed, K. Wessels, … T. Swetnam", venue: "Cambridge Prisms: Drylands 3, e22", doi: "10.1017/dry.2025.10006", tags: ["ecology","remote"] },
     { n: 41, year: 2025, title: "The ARID Scoping Study Final Report", authors: "Reed, S.C., A.F. Feldman, N.P. Hanan, … T. Swetnam, … B. Cook", venue: "ORNL DAAC", doi: "10.3334/ORNLDAAC/2408", tags: ["ecology","fire","remote","osci"] },
     { n: 40, year: 2024, title: "MDRepo — an open environment for data warehousing and knowledge discovery from molecular dynamics simulations", authors: "Roy A., E. Ward, … T.L. Swetnam, … T.J. Wheeler", venue: "Nucleic Acids Research", doi: "10.1093/nar/gkae1109", tags: ["genomics","ci"] },
     { n: 39, year: 2024, title: "Data Science for Biochemists: Integrating and Evaluating the Use of Interactive Digital Python Notebooks in a Large-Enrollment Undergraduate Biochemistry Course", authors: "Brunk R., K. Shukla, … T.L. Swetnam, & E. Brunk", venue: "Journal of Chemical Education", doi: "10.1021/acs.jchemed.4c00167", tags: ["genomics","osci"] },

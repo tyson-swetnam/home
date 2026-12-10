@@ -24,4 +24,5 @@ wheel
 
 # Additional utilities
 requests>=2.26
+pyyaml
 cairosvg
