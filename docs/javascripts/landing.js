@@ -37,6 +37,41 @@
     }, true);
   }
 
+  // ===== Home is a standalone page: always load it in full =====
+  // The deployed home page is landing/index.html, copied over site/index.html
+  // by the publish workflow. It is not a Material page, but it is listed in
+  // sitemap.xml, so navigation.instant would fetch it and swap it into the
+  // current document: that strips Material's stylesheets from <head> and
+  // finds none of the components it replaces, leaving a bare page (two
+  // checkboxes and "Skip to content"). Stopping the click in the capture
+  // phase keeps it from Material's handler on <body>, so the browser does an
+  // ordinary full navigation instead.
+  var homeUrl = (function () {
+    try {
+      var cfg = JSON.parse(document.getElementById('__config').textContent);
+      return new URL(cfg.base + '/', window.location.href);
+    } catch (e) {
+      return new URL('/', window.location.href);
+    }
+  })();
+
+  function isHomeUrl(url) {
+    return url.origin === homeUrl.origin &&
+           (url.pathname === homeUrl.pathname ||
+            url.pathname === homeUrl.pathname + 'index.html');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    // Already on a Material-rendered home (local `zensical serve`): leave
+    // in-page anchor links to the theme.
+    if (isHomeUrl(window.location)) return;
+    var url;
+    try { url = new URL(a.href, window.location.href); } catch (e) { return; }
+    if (isHomeUrl(url)) ev.stopPropagation();
+  }, true);
+
   // ===== Body class management based on URL =====
   function isLandingPath(p) {
     return p === '/' || p === '' || p === '/index.html' ||
