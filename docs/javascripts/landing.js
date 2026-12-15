@@ -74,8 +74,7 @@
 
   // ===== Body class management based on URL =====
   function isLandingPath(p) {
-    return p === '/' || p === '' || p === '/index.html' ||
-           /\/publications\/?$/.test(p) || /\/publications\/index\.html$/.test(p);
+    return p === '/' || p === '' || p === '/index.html';
   }
 
   function updateLandingClass() {
@@ -233,16 +232,22 @@
   };
 
   // ===== Theme toggle (single source of truth: data-md-color-scheme) =====
-  // 'light' → scheme 'home', 'dark' → scheme 'slate'. We persist in our own
-  // localStorage key (tls-theme) and write to Material's __palette key too so
-  // the two systems stay in sync.
+  // 'light' → scheme 'home', 'dark' → scheme 'slate'. The choice is stored
+  // under 'tls-mode', the same key the standalone home page
+  // (landing/index.html) uses, so it carries between the two; with nothing
+  // stored, both follow the system preference. We write Material's __palette
+  // key too so its own init agrees with ours.
+  var darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function savedTheme() {
+    try {
+      // 'tls-theme' is the key inner pages used before they shared 'tls-mode'
+      var saved = localStorage.getItem('tls-mode') || localStorage.getItem('tls-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (e) {}
+    return null;
+  }
   function currentTheme() {
-    var saved = localStorage.getItem('tls-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    var scheme = document.body.getAttribute('data-md-color-scheme');
-    if (scheme === 'slate' || scheme === 'tls-dark') return 'dark';
-    if (scheme === 'home' || scheme === 'default' || scheme === 'tls-light') return 'light';
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return savedTheme() || (darkMql && darkMql.matches ? 'dark' : 'light');
   }
   function applyTheme(theme) {
     var scheme = theme === 'dark' ? 'slate' : 'home';
@@ -264,14 +269,9 @@
         }
       }));
     } catch (e) {}
-    var path = document.getElementById('tls-icon-moon');
-    if (path) {
-      if (theme === 'dark') {
-        path.parentNode.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
-      } else {
-        path.parentNode.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
-      }
-    }
+    // The moon/sun swap is CSS, keyed on the scheme; only the label changes
+    var btn = document.getElementById('tls-theme-toggle');
+    if (btn) btn.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme');
   }
   function bindThemeToggle() {
     var btn = document.getElementById('tls-theme-toggle');
@@ -279,9 +279,40 @@
     btn.dataset.tlsBound = '1';
     btn.addEventListener('click', function() {
       var next = currentTheme() === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('tls-theme', next);
+      try {
+        localStorage.setItem('tls-mode', next);
+        localStorage.removeItem('tls-theme');
+      } catch (e) {}
       applyTheme(next);
     });
+  }
+  // Follow the system preference live until the visitor picks a theme
+  if (darkMql && darkMql.addEventListener) {
+    darkMql.addEventListener('change', function() {
+      if (!savedTheme()) applyTheme(currentTheme());
+    });
+  }
+
+  // ===== Sticky header height =====
+  // The header wraps to two rows on narrow screens, so anything that sticks
+  // below it (publication filters, project legend) reads its height from
+  // --tls-topbar-h rather than assuming one.
+  var topbarObserver = null;
+  function tlsTopbarHeight() {
+    var bar = document.getElementById('tls-topbar');
+    if (!bar || bar.dataset.tlsMeasured === '1') return;
+    bar.dataset.tlsMeasured = '1';
+    var set = function() {
+      document.documentElement.style.setProperty('--tls-topbar-h', bar.offsetHeight + 'px');
+    };
+    set();
+    if (typeof ResizeObserver !== 'undefined') {
+      if (topbarObserver) topbarObserver.disconnect();
+      topbarObserver = new ResizeObserver(set);
+      topbarObserver.observe(bar);
+    } else {
+      window.addEventListener('resize', set);
+    }
   }
 
   // ===== Landing page init =====
@@ -545,7 +576,6 @@
     setText('tls-stat-firstauthor', firstAuthor);
     setText('tls-stat-first', Math.min.apply(null, years));
     setText('tls-stat-last', Math.max.apply(null, years));
-    setText('tls-foot-count', ALL_PUBS.length);
 
     // Google Scholar metrics (refreshed weekly by a scheduled Action that
     // rewrites scholar-metrics.json — see .github/workflows/scholar-metrics.yml)
@@ -584,14 +614,18 @@
     function renderTags() {
       if (!tagsWrap) return;
       tagsWrap.innerHTML = '';
-      var allChip = document.createElement('div');
+      var allChip = document.createElement('button');
+      allChip.type = 'button';
       allChip.className = 'chip' + (state.activeTags.length === 0 ? ' active' : '');
+      allChip.setAttribute('aria-pressed', state.activeTags.length === 0 ? 'true' : 'false');
       allChip.innerHTML = 'All<span class="count">' + ALL_PUBS.length + '</span>';
       allChip.addEventListener('click', function() { state.activeTags = []; renderTags(); render(); });
       tagsWrap.appendChild(allChip);
       tagOrder.forEach(function(t) {
-        var chip = document.createElement('div');
+        var chip = document.createElement('button');
+        chip.type = 'button';
         chip.className = 'chip' + (state.activeTags.indexOf(t) >= 0 ? ' active' : '');
+        chip.setAttribute('aria-pressed', state.activeTags.indexOf(t) >= 0 ? 'true' : 'false');
         chip.innerHTML = TAG_LABELS[t] + '<span class="count">' + tagCounts[t] + '</span>';
         chip.addEventListener('click', function() {
           var idx = state.activeTags.indexOf(t);
@@ -627,8 +661,12 @@
         var opt = e.target.closest('.opt');
         if (!opt) return;
         state.sort = opt.dataset.sort;
-        sortWrap.querySelectorAll('.opt').forEach(function(o) { o.classList.remove('active'); });
+        sortWrap.querySelectorAll('.opt').forEach(function(o) {
+          o.classList.remove('active');
+          o.setAttribute('aria-pressed', 'false');
+        });
         opt.classList.add('active');
+        opt.setAttribute('aria-pressed', 'true');
         render();
       });
     }
@@ -717,6 +755,7 @@
   function tlsTopbarInit() {
     applyTheme(currentTheme());
     bindThemeToggle();
+    tlsTopbarHeight();
     var path = location.pathname;
     var matchedKey = null;
     for (var key in SECTION_MATCHERS) {
