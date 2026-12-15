@@ -3,192 +3,144 @@
 {% block extrahead %}
   {{ super() }}
   <style>
-    /* Reset Material's content constraints */
-    body.landing-page .md-container,
-    body.landing-page .md-main,
-    body.landing-page .md-main__inner,
-    body.landing-page .md-content,
-    body.landing-page .md-content__inner { margin: 0 !important; padding: 0 !important; max-width: none !important; }
-    body.landing-page .md-content__inner::before { display: none !important; }
-    body.landing-page .md-grid { max-width: none !important; margin: 0 !important; }
-    body.landing-page .md-typeset h1, body.landing-page .md-typeset h2, body.landing-page .md-typeset h3 { color: inherit; font-weight: inherit; margin: 0; }
-    body.landing-page .md-typeset a { color: inherit; }
-    body.landing-page .md-typeset p { color: inherit; max-width: none; }
+    /* Publications portfolio, in the home page's idiom: Righteous numerals,
+       a rounded stats grid, pill chips (cherry when pressed), turquoise years.
+       Sits inside the normal page frame and inherits type from extra.css. */
+    .md-typeset .tls-pubs p { max-width: none; }
+    .md-typeset .tls-pubs h1 + p.lede { max-width: 62ch; }
 
-    /* Landing layout tokens (color tokens come from extra.css via data-md-color-scheme) */
-    body.landing-page {
-      --maxw: 1280px;
-      --gutter: clamp(20px, 4vw, 56px);
+    /* Stats */
+    .tls-pubs .stats {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
+      margin-top: 26px;
     }
-    body.landing-page a { color: inherit; text-decoration: none; }
-    body.landing-page button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
-    body.landing-page h1, body.landing-page h2, body.landing-page h3, body.landing-page h4 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-    body.landing-page h1 { font-size: clamp(48px, 7vw, 96px); letter-spacing: -0.02em; line-height: 0.96; }
-    body.landing-page p { margin: 0 0 1em; }
-    body.landing-page .eyebrow { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-    body.landing-page .eyebrow .dot { color: var(--accent); }
-    body.landing-page .numeral { font-family: var(--mono); font-feature-settings: "tnum"; }
-    body.landing-page .shell { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-
-    /* Pubs hero */
-    body.landing-page .pubs-hero { padding: 96px 0 56px; border-bottom: 1px solid var(--rule); }
-    body.landing-page .pubs-hero .eyebrow { margin-bottom: 24px; }
-    body.landing-page .pubs-hero .lede {
-      font-family: var(--sans); font-style: normal;
-      font-size: clamp(20px, 1.8vw, 24px); color: var(--ink-2);
-      margin-top: 24px; max-width: 50ch;
+    @media (max-width: 1000px) { .tls-pubs .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .tls-pubs .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* each cell draws its own right/bottom rule; the negative margins tuck the
+       outermost ones under the container's edge, so a short last row is clean */
+    .tls-pubs .stat {
+      background: var(--paper); padding: 16px 14px;
+      border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      margin: 0 -1px -1px 0;
     }
-    body.landing-page .pubs-hero .stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-      margin-top: 56px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-    }
-    @media (max-width: 760px) { body.landing-page .pubs-hero .stats { grid-template-columns: repeat(2, 1fr); } }
-    body.landing-page .pubs-hero .stat { padding: 24px 0; padding-right: 24px; border-right: 1px solid var(--rule); }
-    body.landing-page .pubs-hero .stat:last-child { border-right: 0; }
-    /* no border on the right-most column of each row (7 cards -> 4 + 3) */
-    body.landing-page .pubs-hero .stat:nth-child(4n) { border-right: 0; }
-    @media (max-width: 760px) {
-      body.landing-page .pubs-hero .stat:nth-child(4n) { border-right: 1px solid var(--rule); }
-      body.landing-page .pubs-hero .stat:nth-child(2n) { border-right: 0; }
-    }
-    body.landing-page .pubs-hero .stats-note {
-      font-family: var(--mono); font-size: 11px; color: var(--ink-3);
-      margin-top: 16px; letter-spacing: 0.04em;
-    }
-    body.landing-page .pubs-hero .stats-note a { color: var(--ink-2); border-bottom: 1px solid var(--rule); }
-    body.landing-page .pubs-hero .stats-note a:hover { color: var(--accent); border-color: var(--accent); }
-    body.landing-page .pubs-hero .stat .num { font-family: var(--sans); font-weight: 700; font-size: 52px; line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
-    body.landing-page .pubs-hero .stat .lab { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-top: 10px; }
+    .tls-pubs .stat .num { font: clamp(24px, 2.6vw, 32px)/1 var(--display); white-space: nowrap; color: var(--ink); }
+    .tls-pubs .stat .lab { font-size: 13.5px; color: var(--mute); margin-top: 4px; }
+    .md-typeset .tls-pubs .stats-note { font-size: 13px; color: var(--mute); margin: 8px 0 0; }
+    .md-typeset .tls-pubs .stats-note a { color: inherit; }
 
     /* Filter bar */
-    body.landing-page .pubs-controls { position: sticky; top: 64px; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 16px 0; }
-    body.landing-page .pubs-controls-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    body.landing-page .pubs-search { flex: 1 1 280px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--rule); background: var(--paper-2); padding: 10px 14px; border-radius: 0; }
-    body.landing-page .pubs-search input { flex: 1; border: 0; background: transparent; outline: 0; font: inherit; color: var(--ink); font-size: 14px; }
-    body.landing-page .pubs-search svg { color: var(--ink-3); flex-shrink: 0; }
-    body.landing-page .pubs-sort { display: flex; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-    body.landing-page .pubs-sort .opt { padding: 8px 12px; border: 1px solid var(--rule); cursor: pointer; color: var(--ink-3); transition: all 0.2s; }
-    body.landing-page .pubs-sort .opt:hover { color: var(--ink); }
-    body.landing-page .pubs-sort .opt.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-    body.landing-page .pubs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-family: var(--mono); font-size: 11px; }
-    body.landing-page .pubs-tags .chip { padding: 6px 10px; border: 1px solid var(--rule); border-radius: 0; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); cursor: pointer; transition: all 0.2s; }
-    body.landing-page .pubs-tags .chip:hover { color: var(--ink); }
-    body.landing-page .pubs-tags .chip.active { background: var(--accent); color: var(--paper); border-color: var(--accent); }
-    body.landing-page .pubs-tags .count { color: var(--ink-4); margin-left: 6px; }
-    body.landing-page .pubs-tags .chip.active .count { color: color-mix(in oklab, var(--paper) 70%, transparent); }
-
-    /* Pub list */
-    body.landing-page .pubs-list { padding: 32px 0 96px; }
-    body.landing-page .pubs-year-group { margin-bottom: 56px; }
-    body.landing-page .pubs-year-head { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: baseline; margin-bottom: 24px; }
-    @media (max-width: 760px) { body.landing-page .pubs-year-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; } }
-    body.landing-page .pubs-year-head .y { font-family: var(--sans); font-weight: 700; font-size: 72px; color: var(--accent); line-height: 0.9; letter-spacing: -0.02em; }
-    body.landing-page .pubs-year-head .lab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 16px; }
-    body.landing-page .empty { text-align: center; padding: 64px 0; color: var(--ink-3); font-style: normal; font-family: var(--sans); font-size: 22px; }
-
-    body.landing-page .pub-list { display: flex; flex-direction: column; }
-    body.landing-page .pub {
-      display: grid; grid-template-columns: 60px 1fr 200px;
-      gap: 32px; padding: 24px 0; border-top: 1px solid var(--rule);
-      align-items: baseline; transition: background 0.2s;
+    .tls-pubs .pubs-controls {
+      position: sticky; top: var(--tls-topbar-h); z-index: 20;
+      background: var(--paper); border-bottom: 1px solid var(--rule);
+      padding: 14px 0; margin-top: clamp(24px, 3vw, 40px);
     }
-    body.landing-page .pub:last-child { border-bottom: 1px solid var(--rule); }
-    body.landing-page .pub:hover { background: var(--paper-2); padding-left: 12px; padding-right: 12px; margin-left: -12px; margin-right: -12px; }
-    body.landing-page .pub .num { font-family: var(--mono); font-size: 11px; color: var(--ink-4); letter-spacing: 0.1em; }
-    body.landing-page .pub .title { font-family: var(--sans); font-size: 20px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.25; color: var(--ink); }
-    body.landing-page .pub .meta { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin-top: 8px; }
-    body.landing-page .pub .meta em { font-family: var(--sans); font-style: normal; color: var(--ink-2); }
-    body.landing-page .pub .tags { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-top: 6px; letter-spacing: 0.06em; }
-    body.landing-page .pub .year { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-    body.landing-page .pub .year .doi { display: block; margin-top: 6px; color: var(--accent); }
-    body.landing-page .pub .featured-tag { margin-left: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; vertical-align: middle; }
-    @media (max-width: 760px) { body.landing-page .pub { grid-template-columns: 1fr; gap: 6px; } body.landing-page .pub .year { text-align: left; } }
+    .tls-pubs .pubs-controls-inner { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+    .tls-pubs .pubs-search {
+      flex: 1 1 280px; display: flex; align-items: center; gap: 10px;
+      min-height: 44px; padding: 0 16px;
+      border: 1.5px solid var(--rule); border-radius: 999px; background: var(--paper);
+    }
+    .tls-pubs .pubs-search:focus-within { border-color: var(--turq); }
+    .tls-pubs .pubs-search input {
+      flex: 1; min-width: 0; border: 0; background: transparent; outline: 0;
+      font: 15px var(--sans); color: var(--ink);
+    }
+    .tls-pubs .pubs-search input::placeholder { color: var(--mute); }
+    .tls-pubs .pubs-search svg { color: var(--mute); flex-shrink: 0; }
+    .tls-pubs .pubs-search .clear {
+      width: 28px; height: 28px; place-items: center; border-radius: 50%;
+      color: var(--mute); cursor: pointer; font-size: 18px; line-height: 1;
+    }
+    .tls-pubs .pubs-search .clear:hover { color: var(--cherry); }
 
-    /* Footer */
-    body.landing-page .site-foot { padding: 80px 0 60px; background: var(--paper); color: var(--ink-2); }
-    body.landing-page .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-    @media (max-width: 760px) { body.landing-page .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
-    body.landing-page .footer-grid h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); font-weight: 400; margin-bottom: 16px; }
-    body.landing-page .footer-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-    body.landing-page .footer-grid a:hover { color: var(--accent); }
-    body.landing-page .footer-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-4); letter-spacing: 0.08em; text-transform: uppercase; }
+    .tls-pubs .pubs-sort, .tls-pubs .pubs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tls-pubs .pubs-tags { margin-top: 12px; }
+    .tls-pubs .opt, .tls-pubs .chip {
+      display: inline-flex; align-items: center;
+      min-height: 40px; padding: 0 15px;
+      border-radius: 999px; border: 1.5px solid var(--rule);
+      background: none; color: var(--ink);
+      font: 500 15px var(--sans); cursor: pointer; white-space: nowrap;
+    }
+    .tls-pubs .opt:hover, .tls-pubs .chip:hover { border-color: var(--turq); }
+    .tls-pubs .opt.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .tls-pubs .chip.active { background: #ba0c2f; border-color: #ba0c2f; color: #fff; }
+    .tls-pubs .chip .count { margin-left: 7px; font-size: 13px; color: var(--mute); }
+    .tls-pubs .chip.active .count { color: #ffffffcc; }
+
+    /* List */
+    .tls-pubs .pubs-list { padding-top: 8px; }
+    .tls-pubs .pubs-year-group { margin-top: 36px; }
+    .tls-pubs .pubs-year-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+    .tls-pubs .pubs-year-head .y { font: clamp(30px, 4vw, 44px)/1.08 var(--display); color: var(--cherry); }
+    .tls-pubs .pubs-year-head .lab { font-size: 14px; color: var(--mute); }
+    .tls-pubs .empty { padding: 56px 0; color: var(--mute); font-size: 18px; }
+
+    .tls-pubs .pub-list { display: flex; flex-direction: column; }
+    .md-typeset .tls-pubs a.pub {
+      display: grid; grid-template-columns: 3.4em minmax(0, 1fr) auto;
+      gap: 6px 20px; padding: 16px 0; border-top: 1px solid var(--rule);
+      align-items: baseline; color: inherit; text-decoration: none;
+    }
+    .tls-pubs .pub .num { font-size: 13px; color: var(--mute); white-space: nowrap; }
+    .tls-pubs .pub .title { font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .tls-pubs a.pub:hover .title { color: var(--cherry); }
+    .tls-pubs .pub .meta { font-size: 14px; color: var(--mute); margin-top: 3px; }
+    .tls-pubs .pub .meta em { font-style: normal; color: var(--ink); }
+    .tls-pubs .pub .tags { font-size: 13px; color: var(--mute); margin-top: 3px; }
+    .tls-pubs .pub .year { text-align: right; white-space: nowrap; }
+    .tls-pubs .pub .year .numeral { font: 17px var(--display); color: var(--turq); }
+    .tls-pubs .pub .year .doi { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--cherry); }
+    .tls-pubs .pub .featured-tag { margin-left: 10px; font-size: 13px; font-weight: 600; color: var(--cherry); white-space: nowrap; }
+    @media (max-width: 700px) {
+      /* the filters fill most of a phone screen: let them scroll away */
+      .tls-pubs .pubs-controls { position: static; }
+      .md-typeset .tls-pubs a.pub { grid-template-columns: minmax(0, 1fr); }
+      .tls-pubs .pub .year { text-align: left; display: flex; gap: 12px; align-items: baseline; }
+      .tls-pubs .pub .year .doi { margin-top: 0; }
+    }
   </style>
 {% endblock %}
 
 {% block announce %}{% endblock %}
 
 {% block content %}
-<div class="tls-landing">
+<div class="tls-pubs">
 
   <section class="pubs-hero">
-    <div class="shell">
-      <div class="eyebrow"><span class="dot">&#9679;</span>&nbsp;&nbsp;02 / Selected Work &middot; The full list</div>
-      <h1>Publications.</h1>
-      <p class="lede">A complete portfolio of papers, reports, preprints, and book chapters &mdash; most peer-reviewed, all linked to a DOI or canonical URL where one exists.</p>
+    <h1>Publications</h1>
+    <p class="lede">A complete portfolio of papers, reports, preprints, and book chapters &mdash; most peer-reviewed, all linked to a DOI or canonical URL where one exists.</p>
 
-      <div class="stats">
-        <div class="stat"><div class="num" id="tls-stat-citations">&mdash;</div><div class="lab">Citations</div></div>
-        <div class="stat"><div class="num" id="tls-stat-hindex">&mdash;</div><div class="lab">h-index</div></div>
-        <div class="stat"><div class="num" id="tls-stat-i10">&mdash;</div><div class="lab">i10-index</div></div>
-        <div class="stat"><div class="num" id="tls-stat-total"></div><div class="lab">Total entries</div></div>
-        <div class="stat"><div class="num" id="tls-stat-firstauthor"></div><div class="lab">First-author</div></div>
-        <div class="stat"><div class="num" id="tls-stat-first"></div><div class="lab">First publication</div></div>
-        <div class="stat"><div class="num" id="tls-stat-last"></div><div class="lab">Most recent</div></div>
-      </div>
-      <div class="stats-note">Citations, h-index &amp; i10-index from <a href="https://scholar.google.com/citations?user=nanIeAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a> &middot; updated <span id="tls-scholar-updated">&mdash;</span></div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="tls-stat-citations">&mdash;</div><div class="lab">citations</div></div>
+      <div class="stat"><div class="num" id="tls-stat-hindex">&mdash;</div><div class="lab">h-index</div></div>
+      <div class="stat"><div class="num" id="tls-stat-i10">&mdash;</div><div class="lab">i10-index</div></div>
+      <div class="stat"><div class="num" id="tls-stat-total"></div><div class="lab">total entries</div></div>
+      <div class="stat"><div class="num" id="tls-stat-firstauthor"></div><div class="lab">first-author</div></div>
+      <div class="stat"><div class="num" id="tls-stat-first"></div><div class="lab">first publication</div></div>
+      <div class="stat"><div class="num" id="tls-stat-last"></div><div class="lab">most recent</div></div>
     </div>
+    <p class="stats-note">Citations, h-index &amp; i10-index from <a href="https://scholar.google.com/citations?user=nanIeAYAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a> &middot; updated <span id="tls-scholar-updated">&mdash;</span></p>
   </section>
 
   <div class="pubs-controls">
-    <div class="shell">
-      <div class="pubs-controls-inner">
-        <div class="pubs-search">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="tls-search" placeholder="Search title, author, venue, DOI&hellip;" />
-          <button class="icon-btn" id="tls-search-clear" style="width:24px; height:24px; display:none" title="Clear">&times;</button>
-        </div>
-        <div class="pubs-sort" id="tls-sort">
-          <div class="opt active" data-sort="newest">Newest</div>
-          <div class="opt" data-sort="oldest">Oldest</div>
-          <div class="opt" data-sort="featured">Featured</div>
-        </div>
+    <div class="pubs-controls-inner">
+      <label class="pubs-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="tls-search" placeholder="Search title, author, venue, DOI&hellip;" aria-label="Search publications" />
+        <button class="clear" id="tls-search-clear" type="button" style="display:none" title="Clear" aria-label="Clear search">&times;</button>
+      </label>
+      <div class="pubs-sort" id="tls-sort" role="group" aria-label="Sort publications">
+        <button class="opt active" type="button" data-sort="newest" aria-pressed="true">Newest</button>
+        <button class="opt" type="button" data-sort="oldest" aria-pressed="false">Oldest</button>
+        <button class="opt" type="button" data-sort="featured" aria-pressed="false">Featured</button>
       </div>
-      <div class="pubs-tags" id="tls-tags"></div>
     </div>
+    <div class="pubs-tags" id="tls-tags" role="group" aria-label="Filter publications by topic"></div>
   </div>
 
-  <section class="pubs-list">
-    <div class="shell" id="tls-results"></div>
-  </section>
+  <section class="pubs-list" id="tls-results" aria-live="polite"></section>
 
-  <footer class="site-foot">
-    <div class="shell footer-grid">
-      <div>
-        <h4>Sections</h4>
-        <ul>
-          <li><a href="{{ '' | url }}#research">Research</a></li>
-          <li><a href="#">Publications</a></li>
-          <li><a href="{{ 'teaching/' | url }}">Teaching</a></li>
-          <li><a href="{{ 'data/' | url }}">Open Science</a></li>
-          <li><a href="{{ '' | url }}#notes">Field Notes</a></li>
-          <li><a href="{{ 'cv/' | url }}">CV</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Elsewhere</h4>
-        <ul>
-          <li><a href="https://orcid.org/0000-0002-6639-7181" target="_blank" rel="noreferrer">ORCID</a></li>
-          <li><a href="https://scholar.google.com/citations?user=nanIeAYAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a></li>
-          <li><a href="https://github.com/tyson-swetnam" target="_blank" rel="noreferrer">GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="shell footer-bottom">
-      <span>&copy; 2019&ndash;2026 Tyson Lee Swetnam</span>
-      <span><span id="tls-foot-count"></span> entries</span>
-    </div>
-  </footer>
 </div>
 {% endblock %}
-

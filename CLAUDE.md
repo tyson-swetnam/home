@@ -9,10 +9,11 @@ Personal website for T.L. Swetnam (tysonswetnam.com) - a Zensical static site de
 ## Architecture
 
 - Content in `docs/` (markdown files, assets, blog posts)
-- Custom theme overrides in `material/overrides/` extend the base theme — `main.html` renders the global editorial topbar, `home.html` is the landing page, `publications.html` is the publication portfolio page
+- Custom theme overrides in `material/overrides/` extend the base theme — `main.html` renders the global header and cherry footer, `publications.html` is the publication portfolio page, `home.html` is the old landing page (still rendered at `/` by `zensical serve`, but replaced in production by `landing/index.html`)
 - Configuration in `zensical.toml` defines navigation, theme palette, markdown extensions, and features
 - Global JS in `docs/javascripts/landing.js` (loaded once from `main.html`, subscribes to Material's `document$` so it runs on every instant-nav event; dispatches into per-page inits gated by sentinel DOM elements)
-- Editorial design tokens + Material chrome overrides in `docs/stylesheets/extra.css`
+- Design tokens + Material chrome overrides in `docs/stylesheets/extra.css`
+- **One look across the site**: every page takes its appearance from the standalone home page, `landing/index.html` — UNM cherry / silver / turquoise palette (`--paper`, `--ink`, `--mute`, `--rule`, `--soft`, `--cherry`, `--turq`), Righteous titles, Inter Tight body, rounded cards and pill chips, translucent sticky header with the star mark, cherry footer. The home page keeps its own inline CSS, so a change to its palette, type, header links or footer must be repeated in `extra.css` and `main.html` (and vice versa)
 - **Note**: Blog functionality is not yet available in Zensical (as of May 2026), so the `/blog/` index is a hand-written listing in `docs/blog/index.md` and posts in `docs/blog/posts/` are served as plain markdown pages without blog-specific features (pagination, archives, post metadata)
 
 ## Development Commands
@@ -49,8 +50,8 @@ GitHub Pages is configured to use **GitHub Actions** as the source (not "Deploy 
 - **Python Version**: CI uses Python 3.12; local development should match
 - **Configuration File**: `zensical.toml` uses TOML format (not YAML) — structured under `[project]` scope
 - **Theme Variant**: Using `modern` variant (default)
-- **Palette**: Light/dark schemes with custom token bridges in `extra.css` — `tls-light` / `default` / `home` light, `tls-dark` / `slate` dark
-- **Editorial topbar**: rendered globally from `material/overrides/main.html` via `{% block header %}` (after Material's `md-header` via `super()`); Material's `md-header` and `md-tabs` are hidden by CSS so only the custom topbar shows
+- **Palette**: Light/dark schemes with custom token bridges in `extra.css` — `tls-light` / `default` / `home` light, `tls-dark` / `slate` dark. The visitor's choice is stored in `localStorage` under `tls-mode`, the key `landing/index.html` also uses, so it carries between the home page and the rest of the site
+- **Header and footer**: rendered globally from `material/overrides/main.html` via `{% block header %}` (after Material's `md-header` via `super()`) and `{% block footer %}`; Material's `md-header`, `md-tabs`, sidebars and `md-footer` are hidden by CSS so only the custom ones show. `landing.js` publishes the header's height as `--tls-topbar-h` (it wraps to two rows on phones) for anything that sticks below it
 - **Markdown Extensions**: Includes PyMdown extensions for admonitions, code highlighting, emoji, tabs, and Mermaid diagrams
 - **Navigation Features**: Instant loading, tabs (sticky), tracking, breadcrumbs (`navigation.path`), prev/next (`navigation.footer`), `toc.follow`, `toc.integrate`, search (with suggestions/highlighting)
 - **Custom Styling**: `docs/stylesheets/extra.css` for site-wide tokens, typography, and Material chrome overrides
