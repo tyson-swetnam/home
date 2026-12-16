@@ -17,7 +17,7 @@ import re
 import sys
 import urllib.request
 
-SCHOLAR_USER = "nanIeAYAAAAJ"
+SCHOLAR_USER = "HeftZR8AAAAJ"
 URL = f"https://scholar.google.com/citations?user={SCHOLAR_USER}&hl=en"
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "javascripts", "scholar-metrics.json")
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
