@@ -1370,11 +1370,11 @@ I made a quick exit from SC26 to get to my late archery elk hunt back in Arizona
 </figure>
 
 <figure markdown="span">
-  [![Furnace with its panels off](assets/2026-12/PXL_20261207_175152494.jpg){ loading=lazy }](assets/2026-12/PXL_20261207_175152494.jpg){ target=_blank }<figcaption>Furnace with its panels off</figcaption>
+  [![The 30-ton Liebert CRAC unit with its panels off](assets/2026-12/PXL_20261207_175152494.jpg){ loading=lazy }](assets/2026-12/PXL_20261207_175152494.jpg){ target=_blank }<figcaption>Our 30-ton Liebert computer room air conditioner (CRAC) with its panels off</figcaption>
 </figure>
 
 <figure markdown="span">
-  [![Ice built up inside the furnace](assets/2026-12/PXL_20261207_175934646.jpg){ loading=lazy }](assets/2026-12/PXL_20261207_175934646.jpg){ target=_blank }<figcaption>Ice built up inside the furnace</figcaption>
+  [![Ice built up inside the Liebert CRAC unit](assets/2026-12/PXL_20261207_175934646.jpg){ loading=lazy }](assets/2026-12/PXL_20261207_175934646.jpg){ target=_blank }<figcaption>Ice built up inside the CRAC</figcaption>
 </figure>
 
 <figure markdown="span">
