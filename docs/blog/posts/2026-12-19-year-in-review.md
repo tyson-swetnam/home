@@ -1235,7 +1235,7 @@ I also spoke at the [CS Colloquium](https://tyson-swetnam.github.io/2026-11-04-c
 
 ### Beer at Barney's, Tucson AZ
 
-Prof. Barney Maccabe (Associate Dean for Research, UA College of Information Science) has been instrumental in my career these last four years. Three years ago, Barney moved back to Tucson to become Director of the new Institute for Computation and Data-Enabled Insight (ICDI), and he was my boss until last May, when the new UA administration reorganized CyVerse, the Data Science Institute, and ICDI into the <!-- TODO: name of the new unit -->.
+Prof. Barney Maccabe (Associate Dean for Research, UA College of Information Science) has been instrumental in my career these last four years. Three years ago, Barney moved back to Tucson to become Director of the new Institute for Computation and Data-Enabled Insight (ICDI), and he was my boss until last May, when the new UA administration reorganized CyVerse, the Data Science Institute, and ICDI into the [Office of Responsible Artificial Intelligence (ORAI)](https://responsibleai.arizona.edu/){target=_blank}.
 
 Barney is a co-PI of MESA and manages the UA subaward that continues to support the CyVerse staff. Earlier in his career, Barney was a faculty member in UNM's Department of Computer Science, and Director of CARC from 2010 to 2016.
 
