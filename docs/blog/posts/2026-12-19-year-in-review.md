@@ -507,7 +507,7 @@ My amazing colleague [Dr. Onicio Leal Neto](https://onic.io/){target=_blank} in 
 
 ### Moving to Jemez Springs, NM
 
-On June 21, the summer solstice, my dog Copper and I made our permanent move to Jemez Springs, NM. Interstate 10 was closed in multiple places, and we ended up detouring through Safford, Mule Creek, Reserve, and Quemado, then on past the Very Large Array outside Socorro. It was a long day, but we'd picked the longest one to drive.
+On June 21, the summer solstice, my dog Copper and I made our permanent move to Jemez Springs, NM. Interstate 10 was closed in multiple places, and we ended up detouring through Safford, Mule Creek, Reserve, and Datil, then on past the Very Large Array outside Socorro. It was a long day, but we'd picked the longest one to drive.
 
 <div class="photo-grid" markdown>
 
