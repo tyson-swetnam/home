@@ -447,10 +447,10 @@ $('pl').innerHTML=PUB.map(p=>'<li><div class="y">'+p[0]+'</div><div><a href="htt
 
 /* ---------- notes ---------- */
 const NT=[
+ ['2026-12-19','19 Dec 2026','2026 Year in Review','A move home to New Mexico, a new job directing CARC, the launch of MESA, and a photo journal of the twelve months in between.','blog/posts/2026-12-19-year-in-review/'],
  ['2026-07-01','1 Jul 2026','A Data Center on Route 66','A former Cadillac showroom on the Mother Road, the supercomputers in its old service bays, and where I want to take CARC.','blog/posts/2026-07-01-data-center-on-route-66/'],
  ['2025-01-14','14 Jan 2025','GPT-101, Revisited','A year after first teaching large language models to research scientists: what changed, and what stayed the same.','blog/posts/2025-01-14-gpt101/'],
- ['2024-10-14','14 Oct 2024','A Year in Review','Twelve months across CyVerse, ESIIL, OFO, and the people who made the work possible.','blog/posts/2024-10-14-year-in-review/'],
- ['2023-04-17','17 Apr 2023','AI for Agriculture','Notes from the field on agentic systems, plant phenotyping and a quiet revolution on farms.','blog/posts/2023-04-17-ai4ag/']
+ ['2024-10-14','14 Oct 2024','A Year in Review','Twelve months across CyVerse, ESIIL, OFO, and the people who made the work possible.','blog/posts/2024-10-14-year-in-review/']
 ];
 $('ng').innerHTML=NT.map(n=>'<a class="note" href="https://tysonswetnam.com/'+n[4]+'"><time datetime="'+n[0]+'">'+n[1]+'</time><h3>'+esc(n[2])+'</h3><p>'+esc(n[3])+'</p></a>').join('');
 }

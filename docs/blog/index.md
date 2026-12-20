@@ -4,6 +4,14 @@
 
 ## Posts
 
+### [2026 Year in Review](posts/2026-12-19-year-in-review.md)
+
+*December 19, 2026*
+
+A move home to New Mexico, a new job directing CARC, the launch of MESA, and a photo journal of the twelve months in between.
+
+---
+
 ### [A Data Center on Route 66](posts/2026-07-01-data-center-on-route-66.md)
 
 *July 1, 2026*
