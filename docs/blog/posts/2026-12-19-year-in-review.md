@@ -859,11 +859,9 @@ As the semester got underway, I was back at UNM for the School of Engineering's 
 
 With Director Dr. Anne Kinsinger and the UNM Category III [Accelerating Resilience Innovations in Drylands (ARID) Institute](https://arid.unm.edu){target=_blank}, we held a kick-off for an interdisciplinary project that brings together multiple UNM partners, including [Natural Heritage New Mexico](https://nhnm.unm.edu/){target=_blank} and the [Bosque Ecosystem Monitoring Program (BEMP)](https://bemp.org/){target=_blank}.
 
-During the 2026 session, Senator Pete Campos introduced Senate Bill 83 to request $1,937,000 from the General Fund for UNM's ARID Institute to support ecological monitoring, AI risk-prediction tools, and student and tribal research engagement. Although SB 83 did not pass on its own, lawmakers added that exact $1,937,000 amount to House Bill 2 and narrowed its use to UNM's core environmental data infrastructure. ARID and CARC are partnered to build the data management and cyberinfrastructure for this project.
+In the 2026 session, Senator Pete Campos introduced Senate Bill 83, asking for $1,937,000 from the General Fund for the ARID Institute's ecological monitoring, AI risk-prediction tools, and student and tribal research engagement. SB 83 didn't pass on its own, but lawmakers put the same $1,937,000 into House Bill 2 and narrowed it to UNM's core environmental data infrastructure. Part of my start-up package comes from that funding: ARID and CARC are partnering to build the data management and cyberinfrastructure for a statewide environmental data system.
 
 The project has recently been christened "TIERRA." <!-- TODO: spell out the acronym? -->
-
-Part of my start-up package includes funding from ARID and the New Mexico Legislature's House Bill 2 to create a statewide data infrastructure for environmental datasets.
 
 ### Days off in Mt. Trumbull and the Arizona Strip
 
