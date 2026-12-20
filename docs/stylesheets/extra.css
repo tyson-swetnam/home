@@ -406,6 +406,30 @@ html { scroll-padding-top: calc(var(--tls-topbar-h) + 12px); }
 }
 
 .md-typeset img { border-radius: 14px; }
+
+/* Photo grids in blog posts: <div class="photo-grid" markdown> of <figure markdown="span">.
+   Masonry columns so portrait and landscape photos both show uncropped. */
+.md-typeset .photo-grid {
+  columns: 3 220px;
+  column-gap: 14px;
+  margin: 1.4em 0 1.8em;
+}
+.md-typeset .photo-grid--single { columns: auto; max-width: 640px; }
+.md-typeset .photo-grid--single img { width: auto; max-width: 100%; max-height: 560px; }
+.md-typeset .photo-grid figure {
+  display: block; width: auto; max-width: none;
+  margin: 0 0 18px; break-inside: avoid;
+}
+.md-typeset .photo-grid figure > a { display: block; }
+.md-typeset .photo-grid img {
+  display: block; width: 100%; height: auto;
+  border-radius: 14px; background: var(--soft);
+}
+.md-typeset .photo-grid figcaption {
+  margin: 8px 2px 0; max-width: none;
+  font-size: 0.78em; line-height: 1.4; color: var(--mute); text-align: left;
+}
+
 .md-typeset a > img,
 .md-typeset img[src*="shields.io"],
 .md-typeset img[src*="badge"],
